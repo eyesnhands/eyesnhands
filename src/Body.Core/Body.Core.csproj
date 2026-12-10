@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The rules: plain logic, no Windows calls (03 §12). Everything here is unit-tested. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Body.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Body.Core.Tests" />
+    <InternalsVisibleTo Include="Body.Integration.Tests" />
+  </ItemGroup>
+
+</Project>

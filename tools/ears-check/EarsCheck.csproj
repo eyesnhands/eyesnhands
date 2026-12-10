@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Build checks C-13 and C-17 (03 §12): runs the real ears worker on a made-up two-person call, at
+       the pace of real sound, with the PC busy, and reports how late each line came, what was missed,
+       how right the words are, and whether any sound reached the disk. A developer tool, not shipped. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>ears-check</AssemblyName>
+    <RootNamespace>EarsCheck</RootNamespace>
+  </PropertyGroup>
+
+</Project>

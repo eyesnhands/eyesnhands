@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The setup program (01 §2, 03 §11, U10): sets up the body, the sign-in task, the skill and its hooks,
+       the allow rules, the notebook and the ears; its uninstall switch takes them away again and leaves the
+       notebook. It shows the setup window (U10), or plain lines with quiet. The one installer carries it. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>eyesnhands-setup</AssemblyName>
+    <RootNamespace>Body.Setup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Body.Core\Body.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Body.Integration.Tests" />
+  </ItemGroup>
+
+</Project>

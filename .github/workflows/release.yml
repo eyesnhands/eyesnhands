@@ -1,0 +1,86 @@
+# Builds the eyesNhands installer when a version tag (v1.2.3) is pushed, and puts it, with its SHA-256,
+# on a DRAFT GitHub release for the owner to check and publish by hand.
+#
+# What install\build-installer.ps1 needs, and where it comes from on a clean runner:
+#   - the .NET 10 SDK                       -> actions/setup-dotnet
+#   - NuGet packages (Whisper.net and its CPU and Vulkan native runtimes, NAudio, the Windows SDK
+#     projection) and the .NET runtime packs whose THIRD-PARTY-NOTICES.TXT and RuntimeList.xml it
+#     reads                                 -> restored from nuget.org by `dotnet publish`
+#   - the speech sample for setup's speed test -> in the repo (src\Body.Ears\sample\sample-speech.wav)
+#   - Windows PowerShell 5.1, System.Windows.Forms -> already on windows-latest
+# The speech model is NOT built in: setup fetches it on the user's PC (D-50). Nothing else is fetched
+# or expected locally.
+#
+# Two things to know:
+#   1. The script refuses to build if any shipped file contains the name of the folder the repo is
+#      in (its "names this PC" check, C-18). On a runner that folder is named after the GitHub repo,
+#      and a repo named "eyesnhands" would match the product's own strings. So the repo is checked
+#      out into a sub-folder whose name is too short to be checked (`path: ci`).
+#   2. Artifact attestations need a PUBLIC repo (or GitHub Enterprise Cloud for a private one). While
+#      the repo is private, the attestation step is skipped; the installer and its .sha256 are still
+#      uploaded. Once the repo is public, every release gets its provenance attestation.
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write       # create the draft release and upload to it
+  id-token: write       # sign the provenance attestation
+  attestations: write   # store the attestation
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: ci
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ci
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Check the tag matches the version in Directory.Build.props
+        id: version
+        run: |
+          $version = (Select-Xml -Path Directory.Build.props -XPath '//Version').Node.InnerText | Select-Object -First 1
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match <Version>$version</Version>" }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Build the installer
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File install\build-installer.ps1
+
+      - name: SHA-256 of the installer
+        id: files
+        run: |
+          $name = "eyesNhands-installer-${{ steps.version.outputs.version }}.exe"
+          $exe = Join-Path $PWD "artifacts\$name"
+          if (-not (Test-Path $exe)) { throw "No $exe" }
+          $hash = (Get-FileHash -Algorithm SHA256 $exe).Hash.ToLowerInvariant()
+          # The sha256sum format: "<hash>  <file name>", so `sha256sum -c` can check it.
+          [IO.File]::WriteAllText("$exe.sha256", "$hash  $name`n", (New-Object System.Text.UTF8Encoding $false))
+          Write-Output "$name $hash"
+          "exe=$exe" >> $env:GITHUB_OUTPUT
+          "sha=$exe.sha256" >> $env:GITHUB_OUTPUT
+
+      - name: Attest build provenance
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: ${{ steps.files.outputs.exe }}
+
+      - name: Upload to a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME `
+            "${{ steps.files.outputs.exe }}" "${{ steps.files.outputs.sha }}" `
+            --repo $env:GITHUB_REPOSITORY --draft --verify-tag `
+            --title "eyesNhands ${{ steps.version.outputs.version }}" `
+            --notes "Installer for eyesNhands ${{ steps.version.outputs.version }}. Check it with the .sha256 file (and, once the repo is public, gh attestation verify)."

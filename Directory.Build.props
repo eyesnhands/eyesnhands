@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Version>1.1.1</Version>
+    <Company>eyesNhands</Company>
+    <Product>eyesNhands</Product>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Warnings that are noise for P/Invoke-heavy Windows code. -->
+    <NoWarn>$(NoWarn);CA1416;SYSLIB1054</NoWarn>
+  </PropertyGroup>
+</Project>

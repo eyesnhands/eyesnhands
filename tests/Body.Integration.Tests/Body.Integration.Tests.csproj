@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The body command and the host over the private channel, with the Windows edges replaced by stand-ins. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="10.0.1" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="Moq" Version="4.20.70" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="YamlDotNet" Version="16.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Body.Core\Body.Core.csproj" />
+    <ProjectReference Include="..\..\src\Body.Host\Body.Host.csproj" />
+    <ProjectReference Include="..\..\src\Body.Cli\Body.Cli.csproj" />
+    <ProjectReference Include="..\..\src\Body.Setup\Body.Setup.csproj" />
+    <ProjectReference Include="..\..\src\Body.Ears\Body.Ears.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Body.Core.Tests\Fakes.cs" Link="Fakes.cs" />
+    <!-- The one installer's payload reader, tested without publishing the installer. -->
+    <Compile Include="..\..\src\Body.Installer\Payload.cs" Link="InstallerPayload.cs" />
+  </ItemGroup>
+
+</Project>

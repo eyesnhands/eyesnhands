@@ -1,0 +1,13 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+TestResults/
+
+# Visual Studio and per-user files
+.vs/
+*.user
+*.suo
+
+# Local Claude Code settings
+.claude/
