@@ -36,6 +36,17 @@ personality. It learns how you do your jobs.
 | **Teach it a routine** | *Save this as a routine called month-end*, then next month *Run month-end for December* |
 | **Leave it in charge** | *I am going out until 16:00* |
 
+## Jobs people hand over
+
+Not only for developers: anyone whose week has the same clicks on the same screens.
+
+- **[Timesheets](https://eyesnhands.github.io/eyesnhands/timesheets/)**: Clockify, Harvest, Toggl, Jira or your company's form, filled in from your week
+- **[The weekly report](https://eyesnhands.github.io/eyesnhands/weekly-report/)**: this week's numbers from dashboards and apps into the report
+- **[Month-end invoicing](https://eyesnhands.github.io/eyesnhands/month-end/)**: timesheet, invoice, PDF and the email to Accounts
+- **[Data entry](https://eyesnhands.github.io/eyesnhands/data-entry/)**: invoices from PDFs into Xero, sign-ups from emails into the CRM sheet
+- **[Compared with Power Automate Desktop](https://eyesnhands.github.io/eyesnhands/power-automate-alternative/)**: when to choose which
+- **[For developers](https://eyesnhands.github.io/eyesnhands/claude-code-computer-use-windows/)**: the `body` command, computer use for Claude Code on Windows
+
 ## You stay in charge
 
 - **Esc three times** on the real keyboard stops everything. The hands let go, the light turns red, and

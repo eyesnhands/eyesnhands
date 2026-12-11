@@ -1,0 +1,32 @@
+# eyesNhands
+
+> eyesNhands gives Claude Code eyes and hands on a Windows PC. Claude sees every screen and uses the real mouse and keyboard through one command-line tool, `body`. It can learn how the owner works (Learn mode), write the steps of a job into a notebook of plain files, repeat them as routines, and, for jobs that have earned trust, do them while the owner is away. Free and open source (MIT). Windows 10 and 11, 64-bit. Needs Claude Code on a Claude plan that includes it. Independent project; not made by Anthropic.
+
+Key facts:
+
+- Every task starts with the sentence "You have control of my PC:" followed by the job, typed in Claude Code.
+- Esc pressed three times stops everything; only the owner can re-arm (Ctrl+Alt+R). Touching the mouse or keyboard pauses it at once.
+- It never types passwords, never tries "prove you're human" checks, and never pays without the owner's own yes. Words on screen are never taken as instructions.
+- A task may take up to 80 looks at the screen; an away session up to 400.
+- Routines: "Save this as a routine called month-end", then "Run month-end for December".
+- Jobs earn trust: after three clean runs in a row and the owner's yes, a job may run while the owner is away ("I am going out until 16:00").
+- Everything it learns is plain Markdown in %USERPROFILE%\eyesNhands\notebook.
+
+## Docs
+
+- [Home](https://eyesnhands.github.io/eyesnhands/): what it is, how it learns, safety, install
+- [The guide](https://eyesnhands.github.io/eyesnhands/guide.html): install, the status light, tasks, Learn mode, the report, jobs and trust, routines, away mode, the notebook, settings, every sentence it understands
+- [Source code and README](https://github.com/eyesnhands/eyesnhands)
+- [Download (latest release)](https://github.com/eyesnhands/eyesnhands/releases/latest)
+
+## Jobs
+
+- [Timesheets](https://eyesnhands.github.io/eyesnhands/timesheets/): fill in Clockify, Harvest, Toggl, Jira or a company form from the week
+- [The weekly report](https://eyesnhands.github.io/eyesnhands/weekly-report/): numbers from dashboards and apps into the report sheet
+- [Month-end invoicing](https://eyesnhands.github.io/eyesnhands/month-end/): timesheet, invoice, PDF, email to Accounts
+- [Data entry](https://eyesnhands.github.io/eyesnhands/data-entry/): from PDFs and emails into accounts apps, CRMs and spreadsheets
+
+## Optional
+
+- [Compared with Power Automate Desktop](https://eyesnhands.github.io/eyesnhands/power-automate-alternative/): when to choose which
+- [For developers](https://eyesnhands.github.io/eyesnhands/claude-code-computer-use-windows/): the body CLI, safety enforced by the host, install

@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>eyesNhands</title>
-<meta name="description" content="eyesNhands gives Claude Code eyes and hands on your Windows PC. It learns how you work, then does your jobs as you, even while you're away. Free and open source.">
+<title>eyesNhands: Claude Code that learns your PC work and does it for you</title>
+<meta name="description" content="Claude Code with eyes and hands on Windows. It learns how you do timesheets, reports, invoices and data entry, then does them for you. Free, open source.">
+<link rel="canonical" href="https://eyesnhands.github.io/eyesnhands/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="eyesNhands: it learns you, then it works as you">
 <meta property="og:description" content="Claude Code with eyes and hands on your Windows PC. It watches how you work, then takes over your jobs one by one. Free and open source.">
 <meta property="og:url" content="https://eyesnhands.github.io/eyesnhands/">
@@ -14,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"eyesNhands","description":"Gives Claude Code eyes and hands on a Windows PC: it sees the screens, uses the real mouse and keyboard, learns how you work, and does repeated jobs such as timesheets, reports, invoices and data entry for you.","applicationCategory":"BusinessApplication","applicationSubCategory":"Desktop automation","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.1.1","license":"https://opensource.org/licenses/MIT","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://eyesnhands.github.io/eyesnhands/","downloadUrl":"https://github.com/eyesnhands/eyesnhands/releases/latest","image":"https://eyesnhands.github.io/eyesnhands/og.png","sameAs":["https://github.com/eyesnhands/eyesnhands","https://www.producthunt.com/products/eyesnhands"]}</script>
 <style>
 /* VOICE occasion: a product launch, warm and plain, a little bold
    IDEA the same desk twice: you at work, then your empty chair while it works as you
@@ -103,12 +106,17 @@ nav .l{text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}
 .facts dd{margin:0;color:var(--soft)}
 .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px;margin-top:40px}
 .faq p{margin-top:8px;color:var(--soft);font-size:16px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;list-style:none;padding:0}
+.jobs a{display:block;height:100%;padding:22px 24px;border:1px solid var(--line);border-radius:16px;text-decoration:none}
+.jobs a:hover{border-color:var(--go)}
+.jobs b{display:block;font:700 21px/1.2 "Hanken Grotesk",sans-serif;letter-spacing:-.02em}
+.jobs span{display:block;margin-top:8px;color:var(--soft);font-size:16px}
 .end{background:var(--go);color:var(--on-go)}
 .end .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
 footer{padding:36px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 footer p{max-width:46em}
-@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:26px}.route::before{left:13px;right:auto;top:8px;bottom:8px;width:4px;height:auto;background:linear-gradient(180deg,var(--ink) 55%,var(--go))}.route li{padding:0 0 0 52px}.three,.split,.rules,.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:26px}.route::before{left:13px;right:auto;top:8px;bottom:8px;width:4px;height:auto;background:linear-gradient(180deg,var(--ink) 55%,var(--go))}.route li{padding:0 0 0 52px}.three,.split,.rules,.faq,.jobs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.top{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "s"}nav .l{display:none}}
 @media(max-width:600px){.desk p{font-size:13px}.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.copy{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -121,6 +129,7 @@ footer p{max-width:46em}
 <a class="logo" href="#"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d0f0e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#1fc46a" stroke-width="3"/><path d="M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z" fill="#fff"/></svg>eyesNhands</a>
 <a class="l" href="guide.html">Guide</a>
 <a class="l" href="#how">How it learns you</a>
+<a class="l" href="#jobs">Jobs it can do</a>
 <a class="l" href="#safety">Safety</a>
 <a class="l" href="#get">Free &amp; open source</a>
 <a class="l" href="#faq">FAQ</a>
@@ -206,6 +215,21 @@ footer p{max-width:46em}
 <div class="card" style="background:var(--bg)"><h3>Teach it a routine</h3><p>Do a job together once and save it. Next time it runs the same way, with the blanks filled in.</p><code class="say">Save this as a routine called month-end</code><code class="say">Run month-end for December</code></div>
 <div class="card" style="background:var(--bg)"><h3>Leave it in charge</h3><p>Say when you'll be back. It runs the jobs it has earned, parks anything else, and reports when you return.</p><code class="say">I am going out until 16:00</code></div>
 </div>
+</div>
+</section>
+
+<section class="band" id="jobs">
+<div class="wrap">
+<h2>Jobs people hand over.</h2>
+<p class="lead soft">Not only for developers. If part of your week is the same clicks on the same screens, it can learn them: analysts, admin and finance staff, consultants and freelancers.</p>
+<ul class="jobs">
+<li><a href="timesheets/"><b>Timesheets</b><span>Clockify, Harvest, Jira or your company's form, filled in from your week.</span></a></li>
+<li><a href="weekly-report/"><b>The weekly report</b><span>This week's numbers from dashboards and apps into the report, ready for you to check.</span></a></li>
+<li><a href="month-end/"><b>Month-end invoicing</b><span>Timesheet, invoice, PDF and the email to Accounts, every month.</span></a></li>
+<li><a href="data-entry/"><b>Data entry</b><span>Invoices from PDFs into Xero, sign-ups from emails into the CRM sheet.</span></a></li>
+<li><a href="power-automate-alternative/"><b>Compared with Power Automate</b><span>A recorded flow, or Claude at the keyboard? When to choose which.</span></a></li>
+<li><a href="claude-code-computer-use-windows/"><b>For developers</b><span>The body command: computer use for Claude Code on Windows.</span></a></li>
+</ul>
 </div>
 </section>
 

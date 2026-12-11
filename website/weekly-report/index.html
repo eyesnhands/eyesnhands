@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automate your weekly report on Windows with Claude | eyesNhands</title>
+<meta name="description" content="Analysts and managers: teach Claude how you put together the weekly report (numbers from dashboards, Excel and your apps into the report sheet), then say &quot;Run weekly-report for this week&quot;. Free.">
+<link rel="canonical" href="https://eyesnhands.github.io/eyesnhands/weekly-report/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The weekly report, gathered for you">
+<meta property="og:description" content="eyesNhands gives Claude Code eyes and hands on Windows, so it can collect this week's numbers from your apps and put the report together the way you do.">
+<meta property="og:url" content="https://eyesnhands.github.io/eyesnhands/weekly-report/">
+<meta property="og:image" content="https://eyesnhands.github.io/eyesnhands/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%231fc46a' stroke-width='3'/%3E%3Cpath d='M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"eyesNhands","item":"https://eyesnhands.github.io/eyesnhands/"},{"@type":"ListItem","position":2,"name":"The weekly report","item":"https://eyesnhands.github.io/eyesnhands/weekly-report/"}]}</script>
+</head>
+<body>
+<header class="hero">
+<nav aria-label="Main">
+<a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d0f0e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#1fc46a" stroke-width="3"/><path d="M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z" fill="#fff"/></svg>eyesNhands</a>
+<a class="l" href="../guide.html">Guide</a>
+<a class="l" href="../#jobs">Jobs it can do</a>
+<a class="l" href="https://github.com/eyesnhands/eyesnhands">GitHub</a>
+</nav>
+<div class="in">
+<p class="kick">For analysts, team leads and managers who report the numbers every week</p>
+<h1>The weekly report, gathered for you.</h1>
+<p class="lede">Monday morning: open the dashboard, the CRM, the finance export and last week's sheet, copy this week's numbers across, write three lines on what changed, send it round. eyesNhands gives Claude Code eyes and hands on your Windows PC, so it can learn how you build the report and gather it for you.</p>
+<div class="acts"><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a><a class="btn" href="../guide.html#routines">How routines work</a></div>
+</div>
+</header>
+
+<main>
+<section>
+<h2>Why it suits Claude</h2>
+<ul>
+<li><b>The numbers live on screens, not in one database.</b> A dashboard you can only view, a CRM with no export on your plan, a colleague's sheet. Claude reads them the way you do.</li>
+<li><b>The report needs words, not just figures.</b> Claude can write the "what changed and why" lines from the numbers it just collected, in your style, for you to check.</li>
+<li><b>It's the same route every week.</b> That's what a routine is for.</li>
+</ul>
+</section>
+
+<section>
+<h2>How to hand it over</h2>
+<ol class="steps">
+<li><b>Build this week's report together.</b> Tell it where each number comes from as you go.
+<code class="say">You have control of my PC: put this week's numbers into the weekly report sheet from the sales dashboard and the CRM, and check with me</code></li>
+<li><b>Save it as a routine.</b> It asks which parts change each time: here, the week.
+<code class="say">Save this as a routine called weekly-report</code></li>
+<li><b>Tell it the rules you care about.</b> They go into the routine's steps in the notebook.
+<code class="say">Change weekly-report: ask before sending, and flag any number that moved more than 20%.</code></li>
+<li><b>Every Monday, one sentence.</b>
+<code class="say">Run weekly-report for this week</code></li>
+</ol>
+</section>
+
+<section>
+<h2>What it does, and what it leaves to you</h2>
+<div class="two">
+<div class="card"><h3>It does</h3><ul><li>Opens each source and reads this week's figures</li><li>Types them into the report, cell by cell</li><li>Drafts the commentary from what it collected</li><li>Looks again after every step, so a slow dashboard doesn't throw it</li></ul></div>
+<div class="card"><h3>It leaves to you</h3><ul><li>Sending the report, when "ask before sending" is in its steps</li><li>Sign-ins: it never types your password</li><li>Any number it isn't sure it read right</li></ul></div>
+</div>
+<div class="note"><p><b>Tip:</b> point it at tables, not charts. It reads a table's figures exactly; reading a value off a chart is an estimate, like it is for you.</p></div>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<h3>Can it run before I get in?</h3>
+<p>Once the job has earned it, yes. Hand the routine over as a job with a schedule, and after three clean runs in a row and your Yes, it may run it while you're away: say <code>I am going out until 10:00</code>. It parks anything its agreement doesn't allow, such as sending, for when you're back.</p>
+<h3>Isn't this what Power BI or a data pipeline is for?</h3>
+<p>If you can connect the sources, yes, and that's the better long-term answer. eyesNhands is for the reports that are still put together by hand, from screens nobody has connected.</p>
+<h3>What does it cost?</h3>
+<p>eyesNhands is free and open source. You need Claude Code on a Claude plan that includes it; each look at your screen uses a little of that plan's usage.</p>
+<h3>Does it work on a Mac?</h3>
+<p>Not yet. eyesNhands is for Windows 11 and Windows 10 (64-bit).</p>
+</section>
+
+<section>
+<h2>More jobs people hand over</h2>
+<ul class="more">
+<li><a href="../timesheets/">Timesheets<span>The week's hours, typed in for you</span></a></li>
+<li><a href="../month-end/">Month-end invoicing<span>Timesheet, invoice, PDF, email</span></a></li>
+<li><a href="../data-entry/">Data entry<span>From PDFs and emails into your apps</span></a></li>
+</ul>
+</section>
+</main>
+
+<div class="end"><div class="in"><h2 style="max-width:16em">Start with one look at your screens.</h2><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a></div></div>
+
+<footer>
+<div class="in">
+<p><b>eyesNhands</b> for Windows. Free and open source under the <a href="https://github.com/eyesnhands/eyesnhands/blob/main/LICENSE">MIT licence</a>. <a href="../">Home</a> · <a href="../guide.html">The guide</a> · <a href="https://github.com/eyesnhands/eyesnhands">GitHub</a></p>
+<p>eyesNhands is an independent project. It is not made by, affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+</div>
+</footer>
+</body>
+</html>

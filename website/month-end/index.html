@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automate month-end invoicing on Windows with Claude | eyesNhands</title>
+<meta name="description" content="Freelancers and small firms: teach Claude your month-end once (timesheet, invoice, PDF, email to Accounts), then say &quot;Run month-end for December&quot;. It asks before anything goes out. Free.">
+<link rel="canonical" href="https://eyesnhands.github.io/eyesnhands/month-end/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Month-end, done the way you do it">
+<meta property="og:description" content="Teach Claude your month-end invoicing once, and it repeats it on your Windows PC, in your accounts app, asking before anything goes out.">
+<meta property="og:url" content="https://eyesnhands.github.io/eyesnhands/month-end/">
+<meta property="og:image" content="https://eyesnhands.github.io/eyesnhands/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%231fc46a' stroke-width='3'/%3E%3Cpath d='M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"eyesNhands","item":"https://eyesnhands.github.io/eyesnhands/"},{"@type":"ListItem","position":2,"name":"Month-end invoicing","item":"https://eyesnhands.github.io/eyesnhands/month-end/"}]}</script>
+</head>
+<body>
+<header class="hero">
+<nav aria-label="Main">
+<a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d0f0e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#1fc46a" stroke-width="3"/><path d="M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z" fill="#fff"/></svg>eyesNhands</a>
+<a class="l" href="../guide.html">Guide</a>
+<a class="l" href="../#jobs">Jobs it can do</a>
+<a class="l" href="https://github.com/eyesnhands/eyesnhands">GitHub</a>
+</nav>
+<div class="in">
+<p class="kick">For freelancers, contractors and small firms that invoice every month</p>
+<h1>Month-end, done the way you do it.</h1>
+<p class="lede">Timesheet, invoice, PDF, email to Accounts: the same steps on the last working day of every month. Teach Claude once and it repeats them on your Windows PC, in your own accounts app, and asks before anything goes out.</p>
+<div class="acts"><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a><a class="btn" href="../guide.html#routines">How routines work</a></div>
+</div>
+</header>
+
+<main>
+<section>
+<h2>Teach it once</h2>
+<ol class="steps">
+<li><b>Do month-end together, with it asking at each step.</b>
+<code class="say">You have control of my PC: make the November invoice for Acme from my timesheet, save it as a PDF and draft the email to Accounts, and check with me</code></li>
+<li><b>Save it.</b> Claude writes the steps into its notebook and asks which parts change from month to month: the month, perhaps the client.
+<code class="say">Save this as a routine called month-end</code></li>
+<li><b>Next month, one sentence.</b> "for December" fills the blank. If your words don't say, it asks; it never guesses.
+<code class="say">Run month-end for December</code></li>
+<li><b>Change it in plain words</b> when the way you work changes.
+<code class="say">Change month-end: CC Sam in Accounts from now on.</code></li>
+</ol>
+</section>
+
+<section>
+<h2>The steps are a page you can read</h2>
+<p>Everything Claude knows about the job is written down in its notebook, as plain files on your PC. This is what a month-end page can look like:</p>
+<pre class="say" style="white-space:pre-wrap"># Month-end
+Runs on the last working day, before 15:00.
+Blank to fill: month
+
+1. Open the timesheet for the month; one line per project.
+2. Make the invoice in the accounts app. Check the total
+   against the timesheet before going on.
+3. Save it as a PDF in Invoices/2026.
+4. Draft the email to Accounts with the PDF attached.
+   Sam wants the invoice number in the subject line.
+5. Ask before sending.</pre>
+<p>Correct a line and it follows the correction next time.</p>
+</section>
+
+<section>
+<h2>Then let it do month-end while you're at lunch</h2>
+<p>Hand the routine over as a job. Claude writes an agreement: what the job is, when it runs, which kinds of step it may take alone and which it always leaves for you. You approve it. It then does the job with you, asking at every step that matters, and after <b>three clean runs in a row</b> asks whether it may do it alone. Say yes, and:</p>
+<code class="say">I am going out until 16:00</code>
+<div class="two">
+<div class="card"><h3>While you're away it</h3><ul><li>Runs only the jobs it has earned</li><li>Takes only the kinds of step the agreement allows</li><li>Tells you what it did when you're back</li></ul></div>
+<div class="card"><h3>It always leaves for you</h3><ul><li>Any payment: it never pays while you're away</li><li>Sign-ins and "prove you're human" checks</li><li>Anything its notebook doesn't cover</li></ul></div>
+</div>
+<div class="note"><p>A No, or a correction afterwards, sends the job back to working beside you until it has three clean runs again.</p></div>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<h3>Which accounts apps does it work with?</h3>
+<p>Any you use on screen. It reads the screen and uses the real mouse and keyboard, so Xero, QuickBooks, Sage, FreeAgent, Zoho Books or a Word or Excel invoice template all work without a plugin.</p>
+<h3>Will it send an invoice by itself?</h3>
+<p>Only if you allow it. Put "Ask before sending" in the steps, or keep SEND out of the job's agreement, and it stops and asks every time.</p>
+<h3>Does it need my passwords?</h3>
+<p>No. It never types a password. Stay signed in to your accounts app, or it asks you to sign in.</p>
+<h3>What does it cost?</h3>
+<p>eyesNhands is free and open source. You need Claude Code on a Claude plan that includes it; each look at your screen uses a little of that plan's usage.</p>
+</section>
+
+<section>
+<h2>More jobs people hand over</h2>
+<ul class="more">
+<li><a href="../timesheets/">Timesheets<span>The week's hours, typed in for you</span></a></li>
+<li><a href="../weekly-report/">The weekly report<span>Numbers from your apps into the report</span></a></li>
+<li><a href="../data-entry/">Data entry<span>From PDFs and emails into your apps</span></a></li>
+</ul>
+</section>
+</main>
+
+<div class="end"><div class="in"><h2 style="max-width:16em">Start with one look at your screens.</h2><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a></div></div>
+
+<footer>
+<div class="in">
+<p><b>eyesNhands</b> for Windows. Free and open source under the <a href="https://github.com/eyesnhands/eyesnhands/blob/main/LICENSE">MIT licence</a>. <a href="../">Home</a> · <a href="../guide.html">The guide</a> · <a href="https://github.com/eyesnhands/eyesnhands">GitHub</a></p>
+<p>eyesNhands is an independent project. It is not made by, affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+</div>
+</footer>
+</body>
+</html>

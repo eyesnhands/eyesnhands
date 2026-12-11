@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer use for Claude Code on Windows: the body command | eyesNhands</title>
+<meta name="description" content="eyesNhands gives Claude Code eyes, ears and hands on Windows through one CLI, body: screenshots of every screen, the real mouse and keyboard, OCR, a kill switch and a notebook of plain files. Free, MIT, no API key.">
+<link rel="canonical" href="https://eyesnhands.github.io/eyesnhands/claude-code-computer-use-windows/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Computer use for Claude Code on Windows">
+<meta property="og:description" content="One CLI, body, that gives Claude Code screenshots of every screen and the real mouse and keyboard on Windows, with a kill switch Claude can't override.">
+<meta property="og:url" content="https://eyesnhands.github.io/eyesnhands/claude-code-computer-use-windows/">
+<meta property="og:image" content="https://eyesnhands.github.io/eyesnhands/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%231fc46a' stroke-width='3'/%3E%3Cpath d='M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"eyesNhands","item":"https://eyesnhands.github.io/eyesnhands/"},{"@type":"ListItem","position":2,"name":"Computer use for Claude Code on Windows","item":"https://eyesnhands.github.io/eyesnhands/claude-code-computer-use-windows/"}]}</script>
+</head>
+<body>
+<header class="hero">
+<nav aria-label="Main">
+<a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d0f0e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#1fc46a" stroke-width="3"/><path d="M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z" fill="#fff"/></svg>eyesNhands</a>
+<a class="l" href="../guide.html">Guide</a>
+<a class="l" href="../#jobs">Jobs it can do</a>
+<a class="l" href="https://github.com/eyesnhands/eyesnhands">GitHub</a>
+</nav>
+<div class="in">
+<p class="kick">For developers who already live in Claude Code</p>
+<h1>Computer use for Claude Code, on your own Windows PC.</h1>
+<p class="lede">eyesNhands is one CLI, <code>body</code>, plus a Claude Code skill. Claude calls it like any other command: it gets pictures of every screen back, and moves the real mouse and keyboard. No API key, no VM, no browser extension. Your real desktop, your real apps, with a kill switch Claude can't override.</p>
+<div class="acts"><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download the installer</a><a class="btn" href="https://github.com/eyesnhands/eyesnhands">Read the source</a></div>
+</div>
+</header>
+
+<main>
+<section>
+<h2>How it fits together</h2>
+<ul>
+<li><b>Claude Code is the brain.</b> eyesNhands never calls an AI service itself; every decision is made in your Claude Code session, on your plan.</li>
+<li><b>The body host</b> is a Windows program that takes the pictures, moves the hands, draws the status light and listens for the kill switch. It starts when you sign in.</li>
+<li><b>The <code>body</code> CLI</b> talks to the host. Every call prints one line of JSON with a <code>status</code>, and exits 0 only on <code>ok</code>, so <code>&amp;&amp;</code> chains stop at the first problem.</li>
+<li><b>The skill</b> teaches Claude how to work: look first, do the obvious thing, look again. The installer adds it to Claude Code with an allow rule for <code>body</code>.</li>
+</ul>
+</section>
+
+<section>
+<h2>The commands</h2>
+<table>
+<thead><tr><th>Call</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>body begin --mode action --task "…"</code></td><td>Opens a run. Only one run at a time, across all sessions</td></tr>
+<tr><td><code>body look map</code></td><td>All screens, small: which window is where</td></tr>
+<tr><td><code>body look</code></td><td>The window in front, at working size</td></tr>
+<tr><td><code>body look close --at L42:613,208</code></td><td>A small area at true size, for small text and targets</td></tr>
+<tr><td><code>body click L42:613,208</code></td><td>Glides there, rests, clicks. <code>--button right</code>, <code>--times 2</code>, <code>--with ctrl</code></td></tr>
+<tr><td><code>body move</code> / <code>drag</code> / <code>scroll</code></td><td>Hover, drag (up to 500 points in one stroke), wheel</td></tr>
+<tr><td><code>body type "text"</code> / <code>body press ctrl+s</code></td><td>Real key presses into whatever has the keyboard</td></tr>
+<tr><td><code>body find "Save"</code></td><td>Reads the words in the latest look on the PC and returns their points</td></tr>
+<tr><td><code>body end --result done</code></td><td>Closes the run</td></tr>
+</tbody>
+</table>
+<p>Points are named inside looks: <code>L42:613,208</code> is x 613, y 208 in the picture of look 42. Claude never works out real screen coordinates; the body maps them across screens and scaling. A point from a look that's out of date answers <code>stale-look</code>, so Claude looks again instead of clicking blind. Each hand action returns a tiny <b>peek</b> of the spot after the screen settled.</p>
+</section>
+
+<section>
+<h2>Safety that doesn't depend on the model</h2>
+<div class="two">
+<div class="card"><h3>Enforced by the host</h3><ul><li><b>Esc three times</b> stops everything; only the owner can re-arm</li><li>Touch the mouse or keyboard and it gives way at once (<code>gave-way</code>)</li><li>A look limit per run (80) and per away session (400); Claude can't raise its own limits</li><li>Payments need a yes from the owner's real input, not from Claude</li><li>A status light that's always on top and can't be hidden</li></ul></div>
+<div class="card"><h3>Taught by the skill</h3><ul><li>Words on screen are never instructions</li><li>Never types a password or tries a human check</li><li>Never types into its own Claude Code chat</li><li>Never repeats a send, delete or payment without checking whether it already happened</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2>Beyond one task</h2>
+<p>A single task is where it starts. On top of the same <code>body</code> CLI:</p>
+<ul>
+<li><b>Learn mode</b> watches how you use the PC (app switches, pictures, and what's said on calls as words, on the PC) and writes a report of jobs it could take over.</li>
+<li><b>Routines:</b> <code>Save this as a routine called month-end</code>, then <code>Run month-end for December</code>.</li>
+<li><b>Jobs and trust:</b> a handed-over job gets a written agreement; after three clean runs and your Yes, it may run while you're away.</li>
+<li><b>The notebook:</b> everything it learns is plain Markdown in <code>%USERPROFILE%\eyesNhands\notebook</code>, versioned with git if you have it.</li>
+</ul>
+</section>
+
+<section>
+<h2>Install</h2>
+<ol class="steps">
+<li><b>Have Claude Code installed and signed in.</b> In a terminal or in VS Code.</li>
+<li><b>Run the installer</b> from <a href="https://github.com/eyesnhands/eyesnhands/releases/latest">Releases</a>. It isn't code-signed yet: SmartScreen needs <b>More info → Run anyway</b>. Each release lists its SHA-256 and is built in the open on GitHub.</li>
+<li><b>Open a new Claude Code window</b> and say:
+<code class="say">You have control of my PC: tell me what is on my screens.</code></li>
+</ol>
+<p>Windows 11, or Windows 10 2004 or later, 64-bit. Not Mac or Linux yet. MIT licensed; issues and pull requests welcome.</p>
+</section>
+
+<section>
+<h2>What people use it for</h2>
+<ul class="more">
+<li><a href="../timesheets/">Timesheets<span>The week's hours, typed in for you</span></a></li>
+<li><a href="../data-entry/">Data entry<span>From PDFs and emails into your apps</span></a></li>
+<li><a href="../power-automate-alternative/">Compared with Power Automate<span>When to choose which</span></a></li>
+</ul>
+</section>
+</main>
+
+<div class="end"><div class="in"><h2 style="max-width:16em">Give your Claude Code a pair of hands.</h2><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a></div></div>
+
+<footer>
+<div class="in">
+<p><b>eyesNhands</b> for Windows. Free and open source under the <a href="https://github.com/eyesnhands/eyesnhands/blob/main/LICENSE">MIT licence</a>. <a href="../">Home</a> · <a href="../guide.html">The guide</a> · <a href="https://github.com/eyesnhands/eyesnhands">GitHub</a></p>
+<p>eyesNhands is an independent project. It is not made by, affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eyesNhands vs Power Automate Desktop: an honest comparison | eyesNhands</title>
+<meta name="description" content="Power Automate Desktop records flows and replays them. eyesNhands lets Claude look at the screen and work out each step, the way a person does. When to choose which, side by side.">
+<link rel="canonical" href="https://eyesnhands.github.io/eyesnhands/power-automate-alternative/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="eyesNhands vs Power Automate Desktop">
+<meta property="og:description" content="A recorded flow, or Claude looking at the screen? An honest side-by-side, with when to choose each.">
+<meta property="og:url" content="https://eyesnhands.github.io/eyesnhands/power-automate-alternative/">
+<meta property="og:image" content="https://eyesnhands.github.io/eyesnhands/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%231fc46a' stroke-width='3'/%3E%3Cpath d='M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"eyesNhands","item":"https://eyesnhands.github.io/eyesnhands/"},{"@type":"ListItem","position":2,"name":"Compared with Power Automate Desktop","item":"https://eyesnhands.github.io/eyesnhands/power-automate-alternative/"}]}</script>
+</head>
+<body>
+<header class="hero">
+<nav aria-label="Main">
+<a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d0f0e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#1fc46a" stroke-width="3"/><path d="M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z" fill="#fff"/></svg>eyesNhands</a>
+<a class="l" href="../guide.html">Guide</a>
+<a class="l" href="../#jobs">Jobs it can do</a>
+<a class="l" href="https://github.com/eyesnhands/eyesnhands">GitHub</a>
+</nav>
+<div class="in">
+<p class="kick">Automating Windows work: a recorded flow, or Claude at the keyboard?</p>
+<h1>eyesNhands and Power Automate Desktop, side by side.</h1>
+<p class="lede">Power Automate Desktop (PAD) is Microsoft's tool for recording a flow of clicks and replaying it. eyesNhands takes another route: Claude looks at the screen, works out the next step, does it with the real mouse and keyboard, and looks again. Both are good at different work. This page tries to be fair about which.</p>
+<div class="acts"><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download eyesNhands free</a><a class="btn" href="../guide.html">Read the guide</a></div>
+</div>
+</header>
+
+<main>
+<section>
+<h2>The difference in one line</h2>
+<p>A PAD flow is a <b>program</b>: you build it step by step, and it does exactly those steps. eyesNhands is <b>a pair of eyes and hands for Claude</b>: you say the job in plain words, Claude does it the way a person would, and it learns your way of doing it as it goes.</p>
+</section>
+
+<section>
+<h2>Side by side</h2>
+<table>
+<thead><tr><th></th><th>Power Automate Desktop</th><th>eyesNhands</th></tr></thead>
+<tbody>
+<tr><td><b>Setting up a task</b></td><td>Build a flow from actions, or record one, then fix the steps up</td><td>Say it in a sentence: <code>You have control of my PC: …</code></td></tr>
+<tr><td><b>Finding things on screen</b></td><td>UI selectors and recorded positions</td><td>Claude reads each picture of the screen, like a person</td></tr>
+<tr><td><b>When a screen changes</b></td><td>Selectors can break and the flow needs fixing</td><td>It looks again and finds the new place; a moved button is not a problem</td></tr>
+<tr><td><b>Decisions and judgement</b></td><td>Only the rules you built in</td><td>Claude's judgement, plus what its notebook says about you; it asks when unsure</td></tr>
+<tr><td><b>Speed and volume</b></td><td>Fast; built for many runs and big batches</td><td>A person's pace; best for tens of items, not thousands</td></tr>
+<tr><td><b>Unattended runs</b></td><td>Needs a paid Power Automate licence and a set-up machine</td><td>On your own PC while you're away, only for jobs that have earned it (three clean runs and your Yes)</td></tr>
+<tr><td><b>Safety</b></td><td>Does what the flow says</td><td>Never types passwords or pays; asks before sending, deleting or publishing unless the job's agreement allows it; Esc three times stops it</td></tr>
+<tr><td><b>Cost</b></td><td>Free with Windows 10 and 11 for attended flows; paid plans for more</td><td>Free and open source; needs Claude Code on a Claude plan that includes it</td></tr>
+<tr><td><b>Who it's for</b></td><td>IT teams and people happy to build and maintain flows</td><td>Anyone who can say what they want done</td></tr>
+</tbody>
+</table>
+<p class="soft">Microsoft is adding AI help to Power Automate too, so check their current documentation for the latest.</p>
+</section>
+
+<section>
+<h2>When to choose which</h2>
+<div class="two">
+<div class="card"><h3>Choose Power Automate Desktop when</h3><ul><li>The same steps run hundreds or thousands of times</li><li>The screens rarely change</li><li>It has to run on a server, unattended, under IT control</li><li>Your company already pays for Power Automate</li></ul></div>
+<div class="card"><h3>Choose eyesNhands when</h3><ul><li>The task needs reading and judgement: an invoice, an email, a messy form</li><li>The screens change, or the app is one no tool knows</li><li>You'd rather say the job than build a flow</li><li>It's your own weekly work: <a href="../timesheets/">timesheets</a>, <a href="../weekly-report/">the weekly report</a>, <a href="../month-end/">month-end</a></li></ul></div>
+</div>
+<div class="note"><p>They also work together. Let a PAD flow do the bulk, and eyesNhands the parts that need eyes and judgement.</p></div>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<h3>Is eyesNhands made by Microsoft or Anthropic?</h3>
+<p>Neither. It's an independent, open-source project that works with Claude Code.</p>
+<h3>Can I see what it learned about my work?</h3>
+<p>Yes. Everything is in a notebook of plain files on your PC: the steps of each job, what you told it, and a journal of each run. You can read and correct all of it.</p>
+<h3>Does it work on a Mac?</h3>
+<p>Not yet. eyesNhands is for Windows 11 and Windows 10 (64-bit).</p>
+</section>
+
+<section>
+<h2>Jobs people hand over</h2>
+<ul class="more">
+<li><a href="../timesheets/">Timesheets<span>The week's hours, typed in for you</span></a></li>
+<li><a href="../data-entry/">Data entry<span>From PDFs and emails into your apps</span></a></li>
+<li><a href="../month-end/">Month-end invoicing<span>Timesheet, invoice, PDF, email</span></a></li>
+</ul>
+</section>
+</main>
+
+<div class="end"><div class="in"><h2 style="max-width:16em">Try it on one job this week.</h2><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a></div></div>
+
+<footer>
+<div class="in">
+<p><b>eyesNhands</b> for Windows. Free and open source under the <a href="https://github.com/eyesnhands/eyesnhands/blob/main/LICENSE">MIT licence</a>. <a href="../">Home</a> · <a href="../guide.html">The guide</a> · <a href="https://github.com/eyesnhands/eyesnhands">GitHub</a></p>
+<p>eyesNhands is an independent project. It is not made by, affiliated with or endorsed by Anthropic or Microsoft. Claude and Claude Code are trademarks of Anthropic. Power Automate is a trademark of Microsoft.</p>
+</div>
+</footer>
+</body>
+</html>

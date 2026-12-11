@@ -1,0 +1,57 @@
+/* Shared style for the job pages (timesheets/, data-entry/ …). Same voice, type and colours as index.html and guide.html. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111312);--ink:light-dark(#121212,#f1f1ec);--soft:light-dark(#55554f,#a8a8a1);--panel:light-dark(#f1f0eb,#1b1e1c);--line:light-dark(#dcdbd4,#2e322f);--go:light-dark(#1fc46a,#17a85a);--on-go:#07130b;--stop:#c22f1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin:22px 0 6px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:5px 0}
+a{color:inherit}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid currentColor;white-space:nowrap}
+.btn.dark{background:#0d0f0e;color:#fff;border-color:#0d0f0e}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{background:var(--go);color:var(--on-go);padding:18px max(5vw,16px) clamp(32px,4vw,56px)}
+.hero a:focus-visible{outline-color:#07130b}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;max-width:1040px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:800 23px "Hanken Grotesk",sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+nav .l{text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}
+.hero .in{max-width:1040px;margin:clamp(28px,4vw,52px) auto 0}
+.hero .kick{font-weight:600;font-size:15px;margin-bottom:12px;opacity:.85}
+.hero p.lede{font-size:19px;max-width:40em;margin-top:16px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+main{max-width:1040px;margin:0 auto;padding:12px max(5vw,16px) 40px}
+section{padding:32px 0;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+.say{display:block;margin:10px 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font:15px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:18px}
+.steps li{counter-increment:s;position:relative;padding-left:52px;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--go);color:var(--on-go);display:grid;place-items:center;font:800 17px "Hanken Grotesk",sans-serif}
+.steps b{display:block;font-size:18px;margin-bottom:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border-radius:16px;padding:22px 24px}
+.card h3{margin-top:0}
+.card ul{margin-bottom:0}
+.note{background:var(--panel);border-left:4px solid var(--go);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:16px}
+.note p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:10px 0 18px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.faq h3{margin-top:18px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0}
+.more a{display:block;height:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600}
+.more a span{display:block;font-weight:400;font-size:14.5px;color:var(--soft);margin-top:4px}
+.more a:hover{border-color:var(--go)}
+.end{background:var(--go);color:var(--on-go);padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.end .in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between}
+footer{padding:36px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .in{max-width:1040px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{max-width:46em;margin:0}
+@media(max-width:800px){.two,.more{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){nav .l{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

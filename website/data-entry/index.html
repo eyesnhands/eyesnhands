@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automate data entry on Windows with Claude | eyesNhands</title>
+<meta name="description" content="Let Claude copy data from PDFs, emails and websites into your apps on Windows: invoices into Xero, sign-ups into the CRM sheet, orders into the stock system. It reads the screen and types it in. Free.">
+<link rel="canonical" href="https://eyesnhands.github.io/eyesnhands/data-entry/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Copy-and-paste work, handed over">
+<meta property="og:description" content="eyesNhands gives Claude Code eyes and hands on Windows, so it can read a PDF or an email and type the details into the app where they belong.">
+<meta property="og:url" content="https://eyesnhands.github.io/eyesnhands/data-entry/">
+<meta property="og:image" content="https://eyesnhands.github.io/eyesnhands/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%231fc46a' stroke-width='3'/%3E%3Cpath d='M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../page.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"eyesNhands","item":"https://eyesnhands.github.io/eyesnhands/"},{"@type":"ListItem","position":2,"name":"Data entry","item":"https://eyesnhands.github.io/eyesnhands/data-entry/"}]}</script>
+</head>
+<body>
+<header class="hero">
+<nav aria-label="Main">
+<a class="logo" href="../"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d0f0e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#1fc46a" stroke-width="3"/><path d="M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z" fill="#fff"/></svg>eyesNhands</a>
+<a class="l" href="../guide.html">Guide</a>
+<a class="l" href="../#jobs">Jobs it can do</a>
+<a class="l" href="https://github.com/eyesnhands/eyesnhands">GitHub</a>
+</nav>
+<div class="in">
+<p class="kick">For admin, operations and finance staff, analysts and anyone who copies details from one screen to another</p>
+<h1>Copy-and-paste work, handed over.</h1>
+<p class="lede">A supplier invoice arrives as a PDF and its lines have to go into the accounts app. A sign-up arrives by email and has to go into the CRM sheet. eyesNhands gives Claude Code eyes and hands on your Windows PC, so it can read the one and type into the other, the way you do now.</p>
+<div class="acts"><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a><a class="btn" href="../guide.html">Read the guide</a></div>
+</div>
+</header>
+
+<main>
+<section>
+<h2>The kind of work it's good at</h2>
+<ul>
+<li><b>Supplier invoices from PDFs into Xero, QuickBooks or Sage:</b> supplier, date, lines, VAT, total.</li>
+<li><b>New sign-ups, orders or enquiries from emails into a spreadsheet or CRM,</b> one row each.</li>
+<li><b>Tracking numbers from the courier's site into your order system.</b></li>
+<li><b>Details from an old system that has no export</b> into the new one.</li>
+</ul>
+<p>Claude reads the screen the way a person does, so a messy PDF, a scanned form or an email written in a hurry are all fine. No templates to set up, no field mapping, no API.</p>
+</section>
+
+<section>
+<h2>How to hand it over</h2>
+<ol class="steps">
+<li><b>Show it one, together.</b> Say what goes where, and add "check with me" so it asks before saving each one.
+<code class="say">You have control of my PC: put the supplier invoices in Downloads into Xero as bills, and check with me</code></li>
+<li><b>Correct it as it goes.</b> "The VAT goes on each line, not on the total." It writes corrections into its notebook and follows them next time.</li>
+<li><b>Save it as a routine.</b>
+<code class="say">Save this as a routine called supplier-bills</code></li>
+<li><b>Then, whenever a batch comes in:</b>
+<code class="say">Run supplier-bills for this week's invoices</code></li>
+</ol>
+</section>
+
+<section>
+<h2>What it checks, and what it asks you</h2>
+<div class="two">
+<div class="card"><h3>It checks</h3><ul><li>What you told it to check, such as the total against the document before saving: say it once and it's in the notebook</li><li>The screen again after every step, so a slow page or a moved button doesn't throw it</li><li>That it is typing into the window it meant to</li></ul></div>
+<div class="card"><h3>It asks you</h3><ul><li>When a document is unclear or a number doesn't add up</li><li>When a sign-in page appears: it never types your password</li><li>Before it sends, deletes or pays anything</li></ul></div>
+</div>
+<div class="note"><p>You can stop it at any moment: press <b>Esc three times</b> and the hands let go. Or just grab the mouse; it pauses at once.</p></div>
+</section>
+
+<section>
+<h2>Be honest about volume</h2>
+<p>Claude works at a person's pace: it looks, types, then looks again. That suits a few dozen invoices a week. A task is also capped at 80 looks at the screen, as a safety net, so a big batch runs as several tasks.</p>
+<p>For thousands of rows a day, a script is the better tool. You already have the right helper for that: ask Claude Code to write you one. Many people use both, a script for the bulk and eyesNhands for the screens that have no export or API.</p>
+</section>
+
+<section class="faq">
+<h2>Questions</h2>
+<h3>Does my data leave my PC?</h3>
+<p>The pictures of your screen go to Claude, the same as anything you show Claude Code. What it learns about your work is written in a notebook of plain files on your PC, which you can read, correct or delete.</p>
+<h3>Which apps does it work with?</h3>
+<p>Anything you use on screen: browser apps, desktop apps, Excel, old in-house systems. It uses the real mouse and keyboard, so the app doesn't need to know it's there.</p>
+<h3>What does it cost?</h3>
+<p>eyesNhands is free and open source. You need Claude Code on a Claude plan that includes it; each look at your screen uses a little of that plan's usage.</p>
+<h3>Does it work on a Mac?</h3>
+<p>Not yet. eyesNhands is for Windows 11 and Windows 10 (64-bit).</p>
+</section>
+
+<section>
+<h2>More jobs people hand over</h2>
+<ul class="more">
+<li><a href="../timesheets/">Timesheets<span>The week's hours, typed in for you</span></a></li>
+<li><a href="../weekly-report/">The weekly report<span>Numbers from your apps into the report</span></a></li>
+<li><a href="../month-end/">Month-end invoicing<span>Timesheet, invoice, PDF, email</span></a></li>
+</ul>
+</section>
+</main>
+
+<div class="end"><div class="in"><h2 style="max-width:16em">Start with one look at your screens.</h2><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a></div></div>
+
+<footer>
+<div class="in">
+<p><b>eyesNhands</b> for Windows. Free and open source under the <a href="https://github.com/eyesnhands/eyesnhands/blob/main/LICENSE">MIT licence</a>. <a href="../">Home</a> · <a href="../guide.html">The guide</a> · <a href="https://github.com/eyesnhands/eyesnhands">GitHub</a></p>
+<p>eyesNhands is an independent project. It is not made by, affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+</div>
+</footer>
+</body>
+</html>
