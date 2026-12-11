@@ -25,8 +25,8 @@ nav .l{text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}
 .hero .kick{font-weight:600;font-size:15px;margin-bottom:12px;opacity:.85}
 .hero p.lede{font-size:19px;max-width:40em;margin-top:16px}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-main{max-width:1040px;margin:0 auto;padding:12px max(5vw,16px) 40px}
-section{padding:32px 0;border-bottom:1px solid var(--line)}
+main{padding:12px max(5vw,16px) 40px}
+section{max-width:1040px;margin:0 auto;padding:32px 0;border-bottom:1px solid var(--line)}
 section:last-child{border-bottom:0}
 .say{display:block;margin:10px 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font:15px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:18px}
