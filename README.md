@@ -9,7 +9,7 @@ what it learns about you, and takes over your jobs one by one, until it can do t
 
 <!-- Demo video goes here once it's filmed. -->
 
-**[Download for Windows](https://github.com/eyesnhands/eyesnhands/releases/latest)** · [Website](https://eyesnhands.github.io/eyesnhands/) · Free and open source (MIT) · Windows 11 or 10, 64-bit · Needs [Claude Code](https://claude.com/claude-code)
+**[Download for Windows](https://github.com/eyesnhands/eyesnhands/releases/latest)** · **[How to use it: the guide](https://eyesnhands.github.io/eyesnhands/guide.html)** · [Website](https://eyesnhands.github.io/eyesnhands/) · Free and open source (MIT) · Windows 11 or 10, 64-bit · Needs [Claude Code](https://claude.com/claude-code)
 
 ## From watching you to working as you
 
@@ -44,17 +44,22 @@ personality. It learns how you do your jobs.
 - **Paying always waits** for you, and never happens while you're away.
 - **Some windows are never recorded:** password managers, banking, private browsing, and anything
   you add.
-- **Your recordings stay on your PC.** Pictures are deleted after 14 days.
+- **Your recordings stay on your PC.** Pictures are deleted after 14 days, the words heard after 90.
 - **It can't raise its own limits.** Settings change only from the status light's menu, with your real
   mouse. The light shows whenever it's watching or acting.
 
 ## Install
 
 1. Download the installer from [Releases](https://github.com/eyesnhands/eyesnhands/releases/latest)
-   and run it. Approve the one admin prompt.
+   and run it. The installer isn't code-signed yet, so Windows may say *Windows protected your PC*:
+   click **More info**, then **Run anyway**. Approve the one admin prompt.
 2. Wait for **Ready**. Setup checks your screens and fetches what it needs.
 3. Open a new Claude Code window and say:
    *You have control of my PC: tell me what is on my screens.*
+
+Then read **[the guide](https://eyesnhands.github.io/eyesnhands/guide.html)**: the status light and its
+menu, Learn mode, the report, jobs and trust, routines, away mode, the notebook, and every sentence it
+understands.
 
 To remove it: Settings › Apps. It asks before deleting your recordings, and leaves your notebook.
 

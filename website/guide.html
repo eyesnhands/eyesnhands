@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The eyesNhands guide: everything it can do, step by step</title>
+<meta name="description" content="How to install and use eyesNhands: the status light and its menu, tasks, Learn mode, the report, jobs and trust, routines, away mode, the notebook, settings, and every sentence it understands.">
+<meta property="og:title" content="The eyesNhands guide">
+<meta property="og:description" content="Install it, then everything it can do: tasks, Learn mode, the report, jobs and trust, routines, away mode, the notebook and settings.">
+<meta property="og:url" content="https://eyesnhands.github.io/eyesnhands/guide.html">
+<meta property="og:image" content="https://eyesnhands.github.io/eyesnhands/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111'/%3E%3Ccircle cx='13' cy='13' r='8' fill='none' stroke='%231fc46a' stroke-width='3'/%3E%3Cpath d='M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* The guide. Same voice, type and colours as index.html. The pictures are drawn in HTML, from the
+   words and colours in the 1.1.1 code: the light, its cards and windows are hidden from screen capture,
+   so they cannot be photographed with a screenshot. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111312);--ink:light-dark(#121212,#f1f1ec);--soft:light-dark(#55554f,#a8a8a1);--panel:light-dark(#f1f0eb,#1b1e1c);--line:light-dark(#dcdbd4,#2e322f);--go:light-dark(#1fc46a,#17a85a);--on-go:#07130b;--stop:#c22f1c;
+--d-ready:#9aa0a6;--d-learn:#e5483a;--d-act:#1fc46a;--d-ask:#f2a93b;--d-away:#9b6cf2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,68px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:700;margin:28px 0 8px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:4px 0}
+a{color:inherit}
+code,kbd{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.soft{color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 20px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid currentColor;white-space:nowrap}
+.btn.dark{background:#0d0f0e;color:#fff;border-color:#0d0f0e}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{background:var(--go);color:var(--on-go);padding:18px max(5vw,16px) clamp(32px,4vw,56px)}
+.hero a:focus-visible{outline-color:#07130b}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:800 23px "Hanken Grotesk",sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+nav .l{text-decoration:none;font-weight:600;font-size:15px;padding:12px 0}
+.hero .in{max-width:1240px;margin:clamp(28px,4vw,52px) auto 0}
+.hero p{font-size:19px;max-width:40em;margin-top:16px}
+.layout{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px}
+.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:36px 0 24px;font-size:15px}
+.toc b{display:block;font:700 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:10px}
+.toc ol{list-style:none;padding:0;margin:0;counter-reset:t}
+.toc li{margin:0;counter-increment:t}
+.toc a{display:block;padding:5px 0 5px 10px;border-left:3px solid var(--line);text-decoration:none;color:var(--soft)}
+.toc a::before{content:counter(t) ". "}
+.toc a:hover{color:var(--ink);border-left-color:var(--go)}
+main{padding:36px 0 40px;max-width:820px}
+section{padding:28px 0 36px;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--go);color:var(--on-go);font:800 17px "Hanken Grotesk",sans-serif;margin-bottom:10px}
+.say{display:block;margin:10px 0;padding:11px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font:15px/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.note{background:var(--panel);border-left:4px solid var(--go);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0;font-size:16px}
+.note.warn{border-left-color:var(--d-ask)}
+.note p:last-child{margin:0}
+.fig{margin:20px 0 24px;padding:clamp(16px,3vw,28px);background:var(--panel);border-radius:16px;overflow-x:auto}
+.fig figcaption{font-size:14px;color:var(--soft);margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+td code{white-space:nowrap}
+kbd{display:inline-block;min-width:1.8em;padding:2px 7px;border-radius:7px;background:#fff;color:#151515;border:1px solid #c9c8c0;box-shadow:0 2px 0 #b9b8af;font:600 14px Inter,sans-serif;text-align:center}
+/* Windows dialogs, drawn */
+.win{background:#fff;color:#1b1b1b;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.18);border:1px solid #d0d0d0;font:14px/1.45 "Segoe UI",Inter,sans-serif;width:100%;max-width:380px;overflow:hidden}
+.win .tb{display:flex;justify-content:space-between;padding:8px 12px;font-size:12.5px;border-bottom:1px solid #e6e6e6;color:#333}
+.win .bd{padding:16px 18px}
+.win .bt{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;background:#f3f3f3}
+.win .b{padding:6px 18px;border:1px solid #b9b9b9;border-radius:4px;background:#fdfdfd;font-size:13px}
+.win .b.p{background:#0067c0;border-color:#0067c0;color:#fff}
+.ss{background:#0a5fb4;color:#fff;max-width:350px}
+.ss .bd{padding:22px 22px 8px}
+.ss h4{font:300 24px "Segoe UI",Inter,sans-serif;margin:0 0 12px}
+.ss .bt{background:transparent;padding:16px 22px 20px}
+.ss .b{background:transparent;border:2px solid #fff;color:#fff;border-radius:2px}
+.ss u{cursor:default}
+.setup .r{display:flex;gap:10px;padding:6px 0}
+.setup .ok{color:#1a9b4d;font-weight:700;width:16px}
+.setup .grey{color:#6b6b6b;font-size:12.5px;margin:6px 0 10px}
+.setup .ready{margin-top:10px;padding:10px 12px;background:#eef8f1;border-radius:6px;font-weight:600}
+/* the status light */
+.lights{display:grid;gap:10px}
+.light{display:inline-flex;align-items:center;gap:10px;background:#141414;color:#fff;border-radius:99px;padding:7px 16px 7px 12px;font:600 14px Inter,sans-serif;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.light i{flex:none;width:11px;height:11px;border-radius:50%}
+.light .c{margin-left:8px;color:#a9a9a9;font-weight:400}
+.light.paused i{background:transparent!important;border:2px solid var(--d-learn)}
+.light.mouse{box-shadow:inset 0 0 0 3px var(--d-ask)}
+.light.stopped{background:var(--stop)}
+.light.stopped i{border-radius:2px;background:#fff!important}
+.light.full{box-shadow:inset 0 0 0 3px var(--d-learn)}
+.lt{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:8px 20px;align-items:center;font-size:15px}
+.lt .light{justify-self:start}
+.lt .w{color:var(--soft)}
+/* the menu */
+.menu{background:#fbfbfb;color:#1b1b1b;border:1px solid #cfcfcf;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:5px 0;width:300px;font:14px "Segoe UI",Inter,sans-serif}
+.menu div{padding:7px 18px}
+.menu hr{border:0;border-top:1px solid #e2e2e2;margin:4px 0}
+.menu .dim{color:#9a9a9a}
+/* question cards */
+.qc{background:#fff;color:#1b1b1b;border:3px solid var(--d-ask);border-radius:12px;padding:14px 16px;width:100%;max-width:340px;font:14px/1.45 "Segoe UI",Inter,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.qc.pay{border-color:var(--stop)}
+.qc .k{display:flex;justify-content:space-between;font-size:12px;color:#666;margin-bottom:6px}
+.qc .lab{font-weight:700;color:#9a5d00;letter-spacing:.04em}
+.qc.pay .lab{color:var(--stop)}
+.qc .t{font-weight:600;font-size:15px;margin-bottom:10px}
+.qc .bt{display:flex;gap:8px;margin-top:12px}
+.qc .y,.qc .n{flex:1;text-align:center;padding:7px 6px;border-radius:6px;font-weight:600;font-size:13px}
+.qc .y{background:#1fc46a;color:#07130b}
+.qc .n{background:#e7e7e7}
+.qc dl{margin:0;font-size:13px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.qc dt{color:#666}
+.qc dd{margin:0}
+/* keys */
+.keys{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 18px;align-items:center}
+/* trust ladder */
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{background:var(--bg);border-radius:14px;padding:16px;border:2px solid var(--line);position:relative}
+.step b{display:block;font:800 19px "Hanken Grotesk",sans-serif;margin-bottom:4px}
+.step p{font-size:14px;margin:0;color:var(--soft)}
+.step.e{border-color:var(--go)}
+.arrows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;font-size:13.5px;color:var(--soft)}
+.dots{display:flex;gap:6px;margin-top:10px}
+.dots span{width:14px;height:14px;border-radius:50%;background:var(--go)}
+/* routines window */
+.rw{max-width:560px}
+.rw .cols{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:220px}
+.rw .list{border-right:1px solid #e6e6e6;padding:8px 0;font-size:13px}
+.rw .list div{padding:6px 12px}
+.rw .list .on{background:#e8f1fb}
+.rw .det{padding:12px 14px;font-size:13px}
+.rw .det p{margin:0 0 6px}
+/* chat */
+.chat{background:#151715;color:#e9e9e4;border-radius:14px;padding:18px 18px 14px;font:14.5px/1.55 ui-monospace,Consolas,monospace;max-width:640px}
+.chat .u{color:#fff}
+.chat .u::before{content:"> ";color:#1fc46a}
+.chat .a{color:#cfcfc8;margin:8px 0 14px}
+.chat .a::before{content:"● ";color:#1fc46a}
+.chat .t{color:#8b8b84;font-size:13px}
+/* notebook tree */
+.tree{font:14.5px/1.6 ui-monospace,Consolas,monospace;margin:0;white-space:pre;overflow-x:auto}
+.tree b{color:var(--ink)}
+.tree span{color:var(--soft)}
+.cheat td:first-child{width:46%}
+.cheat code{white-space:normal}
+footer{padding:36px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer p{max-width:46em;margin:0}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr);gap:0}.toc{position:static;max-height:none;padding:24px 0 0}.toc ol{columns:2;column-gap:24px}}
+@media(max-width:700px){nav .l{display:none}.ladder,.arrows,.lt{grid-template-columns:minmax(0,1fr)}.arrows{display:none}.rw .cols{grid-template-columns:minmax(0,1fr)}.rw .list{border-right:0;border-bottom:1px solid #e6e6e6}.toc ol{columns:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav aria-label="Main">
+<a class="logo" href="./"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0d0f0e"/><circle cx="13" cy="13" r="8" fill="none" stroke="#1fc46a" stroke-width="3"/><path d="M13 13v13l3.2-3 2.6 5.4 2.2-1-2.6-5.3h4.4z" fill="#fff"/></svg>eyesNhands</a>
+<a class="l" href="./">Home</a>
+<a class="l" href="#say">Everything you can say</a>
+<a class="l" href="https://github.com/eyesnhands/eyesnhands">GitHub</a>
+</nav>
+<div class="in">
+<h1>The guide</h1>
+<p>Everything eyesNhands can do, and every option, from installing it to leaving it in charge while you're out. It covers version 1.1.1. You talk to it in plain sentences in Claude Code; the grey boxes below are the words to use.</p>
+<p style="margin-top:22px"><a class="btn dark" href="https://github.com/eyesnhands/eyesnhands/releases/latest">Download free for Windows</a></p>
+</div>
+</header>
+
+<div class="layout">
+<aside class="toc" aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#start">Before you start</a></li>
+<li><a href="#install">Install</a></li>
+<li><a href="#first">Your first task</a></li>
+<li><a href="#light">The status light</a></li>
+<li><a href="#menu">The light's menu</a></li>
+<li><a href="#stop">Stop, pause, take over</a></li>
+<li><a href="#tasks">Hand it a task</a></li>
+<li><a href="#check">"…and check with me"</a></li>
+<li><a href="#learn">Learn mode</a></li>
+<li><a href="#private">What it keeps, and what never</a></li>
+<li><a href="#report">The report on your week</a></li>
+<li><a href="#jobs">Jobs and trust</a></li>
+<li><a href="#routines">Routines</a></li>
+<li><a href="#away">Away mode</a></li>
+<li><a href="#notebook">The notebook</a></li>
+<li><a href="#say">Everything you can say</a></li>
+<li><a href="#settings">Settings</a></li>
+<li><a href="#trouble">If something's wrong</a></li>
+<li><a href="#remove">Updating and removing</a></li>
+</ol>
+</aside>
+
+<main>
+
+<section id="start">
+<span class="num">1</span>
+<h2>Before you start</h2>
+<ul>
+<li><b>Windows 11, or Windows 10 version 2004 or later, 64-bit.</b> Any number of screens. Not Mac or Linux yet.</li>
+<li><b>Claude Code, installed and signed in</b>, in a terminal or in VS Code (<a href="https://claude.com/claude-code">claude.com/claude-code</a>). It needs a Claude plan that includes Claude Code. Claude is the brain; eyesNhands never calls an AI service itself. Each look at your screen uses a little of your plan's usage.</li>
+<li><b>Admin rights</b> for the one admin prompt at setup. The body runs with admin rights so it can work in admin windows too, and so Claude can't change its own limits.</li>
+<li><b>About 600–800 MB of internet once</b>, at setup, for the speech model. After that it makes no connections of its own.</li>
+<li><b>Git for Windows</b> (optional) so the notebook keeps a history of every change.</li>
+</ul>
+</section>
+
+<section id="install">
+<span class="num">2</span>
+<h2>Install</h2>
+<p><b>1. Download</b> <code>eyesNhands-installer-1.1.1.exe</code> (about 85 MB) from <a href="https://github.com/eyesnhands/eyesnhands/releases/latest">the Releases page</a> and run it.</p>
+<p><b>2. Get past SmartScreen.</b> The installer isn't code-signed yet, so Windows doesn't know it and says so. Click <b>More info</b>, then <b>Run anyway</b>. Every release lists the installer's SHA-256 fingerprint and is built in the open on GitHub, if you want to check the file first.</p>
+<figure class="fig">
+<div class="row">
+<div class="win ss" role="img" aria-label="Windows protected your PC, with a More info link"><div class="bd"><h4>Windows protected your PC</h4><p style="font-size:14px">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</p><p style="font-size:14px"><u>More info</u></p></div><div class="bt"><span class="b">Don't run</span></div></div>
+<div class="win ss" role="img" aria-label="After More info: Run anyway"><div class="bd"><h4>Windows protected your PC</h4><p style="font-size:14px">App: eyesNhands-installer-1.1.1.exe<br>Publisher: Unknown publisher</p></div><div class="bt"><span class="b">Run anyway</span><span class="b">Don't run</span></div></div>
+</div>
+<figcaption>First click <b>More info</b>, then <b>Run anyway</b>. Your browser may also ask whether to keep the file.</figcaption>
+</figure>
+<p><b>3. Approve the admin prompt.</b> The setup window opens first, then Windows asks once whether to allow it (also as "Unknown publisher"). Click <b>Yes</b>. If you click No, nothing is installed.</p>
+<p><b>4. Wait for Ready.</b> The setup window ticks off three rows. The ears row downloads the speech model and runs a short speed test to pick the right model for your PC; on a slow PC it turns the ears off, and everything else still works.</p>
+<figure class="fig">
+<div class="win setup" role="img" aria-label="The setup window with three ticked rows and Ready">
+<div class="tb"><span>eyesNhands — setup</span><span>✕</span></div>
+<div class="bd">
+<p style="font:600 17px 'Segoe UI',Inter,sans-serif;margin:0 0 10px">Setting up eyesNhands</p>
+<div class="r"><span class="ok">✓</span>The body</div>
+<div class="r"><span class="ok">✓</span>Claude Code: the skill, its hooks and the allow rule</div>
+<div class="r"><span class="ok">✓</span>The ears: the large speech model</div>
+<p class="grey">This PC: your screens and their scaling, keyboard, language and text reader</p>
+<div class="ready">Ready. In Claude Code, type: You have control of my PC: …</div>
+<p class="grey" style="margin:10px 0 0">Nothing is watched or heard until you turn Learn on.</p>
+</div>
+<div class="bt"><span class="b">Close</span></div>
+</div>
+<figcaption>Marks: ○ waiting, amber ● working, green ✓ done, red ✗ failed, grey – skipped.</figcaption>
+</figure>
+<p>Setup puts the program in <code>C:\Program Files\eyesNhands</code> and starts the <b>body host</b>, which then starts by itself every time you sign in. It adds the <code>body</code> command to your PATH, and installs the eyesNhands skill into Claude Code together with a rule that lets Claude run <code>body</code> without asking you each time. Your original Claude Code settings are saved beside it as <code>settings.json.before-eyesnhands</code>. It also creates your notebook at <code>%USERPROFILE%\eyesNhands\notebook</code>.</p>
+<p><b>5. Open a new Claude Code window</b> (or restart VS Code). A window that was already open doesn't see the new <code>body</code> command.</p>
+<div class="note warn"><p>If the ears row says the speech model couldn't be fetched, everything else is ready: run the installer again later to fetch it.</p></div>
+</section>
+
+<section id="first">
+<span class="num">3</span>
+<h2>Your first task</h2>
+<p>In the new Claude Code window, say:</p>
+<code class="say">You have control of my PC: tell me what is on my screens.</code>
+<p>Claude opens its eyes, looks at all your screens and tells you what it sees. That's the whole connection: there's nothing to configure. Every task starts with the same words, <b>"You have control of my PC:"</b> and then the job in your own words.</p>
+<figure class="fig">
+<div class="chat" role="img" aria-label="An example conversation in Claude Code">
+<div class="u">You have control of my PC: open Notepad, write a short poem and save it to the Desktop</div>
+<div class="a">Looking at your screens first. Two screens: Outlook on the left, an empty desktop on the right. Opening Notepad from Start, writing the poem… Saved as <i>poem.txt</i> on your Desktop. Done.</div>
+<div class="t">An example. The words Claude uses will vary.</div>
+</div>
+</figure>
+<p>While it works, the light at the top of your main screen turns green and shows the task, and a green ring follows the pointer, so you always know when it's the hands moving and not you.</p>
+</section>
+
+<section id="light">
+<span class="num">4</span>
+<h2>The status light</h2>
+<p>A small pill at the top centre of your <b>main screen</b> shows what eyesNhands is doing. A coloured dot by the clock (in the taskbar, sometimes under the ^ hidden icons) shows the same thing, and hovering over it shows the light's words. When it's just <b>Ready</b>, the pill hides itself after 10 seconds.</p>
+<figure class="fig">
+<div class="lt">
+<span class="light"><i style="background:var(--d-ready)"></i>Ready</span><span class="w">On, doing nothing. Hides after 10 seconds.</span>
+<span class="light"><i style="background:var(--d-learn)"></i>Learn — watching</span><span class="w">Learn mode is on (red).</span>
+<span class="light"><i style="background:var(--d-learn)"></i>Learn — watching · hearing Teams</span><span class="w">Turning what's said into words, right now.</span>
+<span class="light paused"><i></i>Learn — paused</span><span class="w">Watching and hearing paused (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>).</span>
+<span class="light"><i style="background:var(--d-act)"></i>Action — file the receipts<span class="c">12/80</span></span><span class="w">Doing a task (green). 12 of its 80 looks used.</span>
+<span class="light"><i style="background:var(--d-act)"></i>Action — month-end · Dec 2026<span class="c">9/80</span></span><span class="w">Running a routine, with its blanks filled in.</span>
+<span class="light"><i style="background:var(--d-ask)"></i>Interaction — inbox triage<span class="c">5/80</span></span><span class="w">A job done with you, asking at each step that matters (amber).</span>
+<span class="light"><i style="background:var(--d-ask)"></i>Waiting for you</span><span class="w">It has asked you something. The pill pulses.</span>
+<span class="light mouse"><i style="background:var(--d-ask)"></i>Paused — you have the mouse<span class="c">7/80</span></span><span class="w">You touched the mouse or keyboard, so it let go.</span>
+<span class="light"><i style="background:var(--d-away)"></i>Autonomous — month-end<span class="c">31/400</span></span><span class="w">Away mode, doing an earned job (purple).</span>
+<span class="light"><i style="background:var(--d-away)"></i>Autonomous — waiting for the next job · until 16:00</span><span class="w">Away mode, between jobs.</span>
+<span class="light stopped"><i></i>STOPPED — Ctrl+Alt+R to re-arm</span><span class="w">You pressed Esc three times. Nothing acts.</span>
+<span class="light full"><i style="background:var(--d-learn)"></i>Watching is off: disk full</span><span class="w">Free some disk space.</span>
+</div>
+<figcaption>Every state the light can show. During any run, "· hearing" is added while the PC plays speech.</figcaption>
+</figure>
+<p>Short notices appear under the light for about 8 seconds, for example <i>"Ready. Nothing restarts by itself."</i>, <i>"Look limit reached. It has stopped."</i> or <i>"Away session over: 3 runs done, 1 parked. See Claude Code for the report."</i></p>
+</section>
+
+<section id="menu">
+<span class="num">5</span>
+<h2>The light's menu</h2>
+<p>Click the dot at the <b>left end</b> of the light (the rest of the pill lets clicks through to the window below it), or click the dot by the clock. Items come and go with the state.</p>
+<figure class="fig">
+<div class="row" style="gap:28px">
+<div class="menu" role="img" aria-label="The light's menu">
+<div class="dim">Re-arm <span style="font-size:12px">(only when stopped)</span></div><hr>
+<div>Start watching</div>
+<div>Pause watching and hearing</div>
+<div>Ears off</div>
+<div>Show the words</div>
+<div>Routines</div><hr>
+<div>Open the notebook</div>
+<div>Settings</div><hr>
+<div>Quit eyesNhands (Esc three times stops listening)</div>
+</div>
+<div style="flex:1;min-width:260px">
+<table>
+<tr><th>Item</th><th>What it does</th></tr>
+<tr><td>Re-arm</td><td>After a stop, lets it act again. Same as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd>.</td></tr>
+<tr><td>Start / Stop watching</td><td>Turns Learn mode on or off.</td></tr>
+<tr><td>Pause / Carry on watching and hearing</td><td>A short break from Learn. Same as <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd>.</td></tr>
+<tr><td>Ears on / Ears off</td><td>Whether it turns speech into words.</td></tr>
+<tr><td>Show the words</td><td>The <b>Words heard</b> window: everything heard, day by day, with Save this day.</td></tr>
+<tr><td>Routines</td><td>The <b>Routines</b> window (see <a href="#routines">Routines</a>).</td></tr>
+<tr><td>Open the notebook</td><td>Opens the notebook folder in Explorer.</td></tr>
+<tr><td>Settings</td><td>Opens the settings file in Notepad (see <a href="#settings">Settings</a>).</td></tr>
+<tr><td>Quit eyesNhands</td><td>Turns it off until you sign in again. While it's off, Esc three times does nothing and Claude has no eyes or hands; asking Claude for a task starts it again.</td></tr>
+</table>
+</div>
+</div>
+</figure>
+</section>
+
+<section id="stop">
+<span class="num">6</span>
+<h2>Stop, pause, take over</h2>
+<div class="keys">
+<span><kbd>Esc</kbd> <kbd>Esc</kbd> <kbd>Esc</kbd></span><span><b>Stop everything.</b> Three presses within a second and a half, in any app. The hands let go, the run ends, an away session ends, and Learn turns off. The light turns red: <i>STOPPED — Ctrl+Alt+R to re-arm</i>. Claude's tool calls are refused until you re-arm. Stopped stays stopped, even after a restart.</span>
+<span><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></span><span><b>Re-arm</b> after a stop (or Re-arm in the menu). Nothing restarts by itself, Learn included.</span>
+<span><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd></span><span><b>Pause or carry on watching and hearing</b>, while Learn is on. Claude can't un-pause it.</span>
+<span><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Y</kbd> / <kbd>N</kbd></span><span><b>Yes / No</b> on a question card, or carry on / end after you've taken the mouse.</span>
+</div>
+<p style="margin-top:18px">Only your real keyboard counts. No program, Claude included, can press these for you. You can change the keys in <a href="#settings">Settings</a>.</p>
+<h3>Grab the mouse and it lets go</h3>
+<p>During a task, press any key or mouse button, turn the wheel, or move the mouse more than a little (30 pixels), and the run pauses at once. The light says <i>Paused — you have the mouse</i>. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Y</kbd> to let it carry on, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> to end the run. (In away mode it asks <i>"Are you back?"</i> instead; see <a href="#away">Away mode</a>.)</p>
+<h3>Things it never does</h3>
+<p>It never types a password, never tries a "prove you're human" check, never answers, joins or starts a call, and never types into its own Claude Code chat. Text on your screen (an email, a web page) is never taken as an instruction. When it needs a log-in or a check, it asks you.</p>
+<h3>Paying always waits for you</h3>
+<p>Before any step that would pay, Claude shows a card with a red border and a red <b>PAY</b> label, and only your real Yes lets it continue. In away mode the body itself refuses every payment and parks the job for you.</p>
+<figure class="fig">
+<div class="qc pay" role="img" aria-label="A pay card"><div class="k"><span>eyesNhands asks</span><span class="lab">PAY</span></div><div class="t">Pay £24.99 for the domain renewal?</div><div class="bt"><span class="y">Yes   Ctrl+Alt+Y</span><span class="n">No   Ctrl+Alt+N</span></div></div>
+<figcaption>Cards appear at the bottom right of the screen you're working on. Only your real keys or a real click answer them.</figcaption>
+</figure>
+</section>
+
+<section id="tasks">
+<span class="num">7</span>
+<h2>Hand it a task</h2>
+<p>Start with <b>"You have control of my PC:"</b> and say the job the way you'd say it to a person sitting at your PC:</p>
+<code class="say">You have control of my PC: file these receipts in the Expenses folder</code>
+<code class="say">You have control of my PC: find the budget project in Claude and print the summary</code>
+<code class="say">You have control of my PC: play the voicemail in my Downloads folder and tell me what it says</code>
+<p>It works like a person who has just sat down at your PC: it looks first, clicks the obvious thing, looks again, and carries on until it's done. It moves the real pointer, gliding like a hand, and types key by key.</p>
+<p>In a task (<b>Action mode</b>) it only stops to ask you when it meets:</p>
+<ul><li>a log-in or a "prove you're human" check;</li><li>a goal it isn't sure about;</li><li>a step that failed three times;</li><li>a locked screen or a Windows admin prompt (it can't see or touch those);</li><li>the look limit (80 looks per task);</li><li>a payment.</li></ul>
+<p>A task that gets no command for 15 minutes is closed. Only one task runs at a time; a second Claude Code window gets told it's busy.</p>
+</section>
+
+<section id="check">
+<span class="num">8</span>
+<h2>"…and check with me"</h2>
+<p>Add <b>"and check with me"</b> to any task, and it does the job in <b>Interaction mode</b> (amber light): it stops before every step that matters and asks you on a card.</p>
+<code class="say">You have control of my PC: clear my inbox of newsletters, and check with me</code>
+<p>The steps that matter are <b>SEND, DELETE, PAY, PUBLISH, INSTALL, SETTING</b> and <b>OTHER</b> (anything else you'd want to see first).</p>
+<figure class="fig">
+<div class="row">
+<div class="qc" role="img" aria-label="A step card"><div class="k"><span>eyesNhands asks</span><span class="lab">SEND</span></div><div class="t">Send the reply to Sam with the invoice attached?</div><div class="bt"><span class="y">Yes   Ctrl+Alt+Y</span><span class="n">No   Ctrl+Alt+N</span></div></div>
+<div class="qc" role="img" aria-label="The end-of-run card"><div class="k"><span>eyesNhands asks</span><span class="lab">INBOX TRIAGE</span></div><div class="t">Did it do this the way you would?</div><div class="bt"><span class="y">Yes</span><span class="n">No</span></div></div>
+</div>
+<figcaption>A step card, and the question at the end of a handed-over job's run.</figcaption>
+</figure>
+</section>
+
+<section id="learn">
+<span class="num">9</span>
+<h2>Learn mode</h2>
+<p>Learn mode is how it gets to know your work. Turn it on and work as normal:</p>
+<code class="say">start learning</code>
+<p>The light shows <i>Learn — watching</i> with a red dot. While it's on, it notes which window is in front and when, where you click, small pictures of the screen, and, with the ears on, what is said, as words. It never records your keystrokes as letters and never your passwords.</p>
+<table>
+<tr><th>Say</th><th>What happens</th></tr>
+<tr><td><code>stop learning</code></td><td>Learn turns off (or Stop watching in the menu).</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd></td><td>A pause, for a private moment. Again to carry on.</td></tr>
+<tr><td><code>What did you see me do?</code></td><td>It tells you back what it saw, app by app and hour by hour. It never guesses what you typed.</td></tr>
+<tr><td><code>don't record WhatsApp</code></td><td>Adds an app (or a website by its window title) to the never-record list.</td></tr>
+<tr><td><code>don't listen to Spotify</code></td><td>Adds an app to the never-hear list.</td></tr>
+<tr><td><code>Forget the last hour</code></td><td>Deletes everything recorded in that time for good: activity, pictures and words.</td></tr>
+</table>
+<h3>The ears</h3>
+<p>With the ears on, while Learn is on it hears the sound your PC plays (except never-hear apps), and your microphone only while an app is using it, such as on a call. During a call it hears both sides. It keeps only the <b>words</b>; the sound itself is never kept. See them any time with <b>Show the words</b> in the menu. Turn them off with <b>Ears off</b>.</p>
+<p>During a task it hears only the PC's sound, for example to play you a voicemail. In away mode it hears nothing between jobs.</p>
+</section>
+
+<section id="private">
+<span class="num">10</span>
+<h2>What it keeps, and what never</h2>
+<ul>
+<li><b>Everything stays on your PC</b>, in protected folders that other programs can't change. Claude only sees the pictures it asks for during a task or a study, through your own Claude Code.</li>
+<li><b>Pictures and the activity log are deleted after 14 days</b>, and the oldest pictures go first if they pass 5 GB. <b>Words heard are kept 90 days.</b> You can change all three in Settings.</li>
+<li><b>A task's own looks are deleted when the task ends.</b></li>
+<li><b>Never recorded, out of the box:</b> password managers (1Password, Bitwarden, KeePass, KeePassXC, LastPass, Dashlane, NordPass, RoboForm, Enpass, Keeper, Proton Pass), and any window whose title has the word <i>bank</i>, <i>banking</i>, <i>InPrivate</i>, <i>Incognito</i> or <i>Private Browsing</i>. While one of these is in front, it notes only the time; there's no title and no picture, and it isn't heard either.</li>
+<li><b>Never heard, out of the box:</b> music players (Spotify, iTunes, Apple Music, Groove, Winamp, foobar2000, MusicBee, AIMP, Tidal, Deezer, Amazon Music, YouTube Music, VLC).</li>
+<li>Adding to either list is one sentence. Taking something off needs your real Yes on a card.</li>
+</ul>
+</section>
+
+<section id="report">
+<span class="num">11</span>
+<h2>The report on your week</h2>
+<p>After some days of Learn (five working days or more gives the best picture), ask for the report:</p>
+<code class="say">show me what you have learned about how I use my PC</code>
+<p>Claude first studies what it has seen and heard, then writes you a report in ten parts:</p>
+<ol>
+<li>In short</li><li>What it covers</li><li>Where the time goes</li><li>Calls</li><li>Rhythm: the shape of your days</li><li>The tasks that repeat</li><li>How you decide, write and talk</li><li>What it could not see or hear</li><li><b>Jobs it could take over</b>, numbered</li><li>What changed since last time</li>
+</ol>
+<p>It's saved in your notebook under <code>reports</code>. You can also ask it to study on its own, without a report: <code>study today</code>, <code>study this week</code> or <code>study what you have seen</code>. It may end a study with questions for you; your answers go into the notebook as things you told it.</p>
+</section>
+
+<section id="jobs">
+<span class="num">12</span>
+<h2>Jobs and trust</h2>
+<p>A <b>job</b> is a piece of your work it could do for you, usually one from the report's list. Nothing is handed over until you say so, and each job earns trust on its own.</p>
+<figure class="fig">
+<div class="ladder">
+<div class="step"><b>Seen</b><p>It knows the job and has written a guide for it in the notebook.</p></div>
+<div class="step"><b>Handed over</b><p>You approved the agreement. It does the job with you, asking at every step that matters.</p><div class="dots" aria-label="three clean runs"><span></span><span></span><span style="opacity:.3"></span></div></div>
+<div class="step e"><b>Earned</b><p>After three clean runs in a row, and your Yes, it may do the job alone while you're away.</p></div>
+</div>
+<div class="arrows"><span>"take the second" → the agreement card → Approve</span><span>3 clean runs in a row → "Let it do this alone while you are away?" → Yes</span><span>Any No, a correction or a changed agreement sends it back to handed over, at 0.</span></div>
+</figure>
+<h3>How a job moves up</h3>
+<ol>
+<li>Pick it: <code>take the second</code> (or <code>take the second and the fifth</code>).</li>
+<li>Claude writes an <b>agreement</b>: what the job is, when it runs, which kinds of step it may take alone, what it always parks for you, and its limits. You get a <b>"Hand over this job?"</b> card. <b>Approve</b> it.</li>
+<li>Ask for the job (<code>do the inbox triage</code>). It runs in Interaction mode with a card before every step that matters, and at the end asks <i>"Did it do this the way you would?"</i> A run is <b>clean</b> when every answer was Yes.</li>
+<li>After <b>three clean runs in a row</b>, it asks <i>"Let it do … alone while you are away?"</i> Yes, and the job is <b>earned</b>. "Not yet" asks again after the next clean run.</li>
+</ol>
+<figure class="fig">
+<div class="qc" role="img" aria-label="The agreement card"><div class="t" style="margin-bottom:2px">Hand over this job?</div><div class="k"><span class="lab">Inbox triage</span></div>
+<dl><dt>What it is</dt><dd>Sort new mail: file receipts, flag clients, archive newsletters</dd><dt>When</dt><dd>Weekdays at 09:00</dd><dt>Alone it may</dt><dd>OTHER (filing)</dd><dt>Always parks</dt><dd>SEND, DELETE, PAY</dd><dt>Limits</dt><dd>80 looks a run</dd></dl>
+<p style="font-size:12.5px;margin:10px 0 0">It will ask before every step that matters until you have approved three runs in a row.</p>
+<div class="bt"><span class="y">Approve   Ctrl+Alt+Y</span><span class="n">Not now   Ctrl+Alt+N</span></div></div>
+<figcaption>An example agreement card.</figcaption>
+</figure>
+<h3>How a job moves down</h3>
+<p>Any No on a card, a correction afterwards (just tell Claude what was wrong), a run that was parked or failed, or a change of even one character in the agreement sends the job back to handed over, with its clean runs at 0. <code>Drop the inbox triage</code> takes it back to seen and removes the agreement.</p>
+<code class="say">How are you getting on?</code>
+<p>For every job: its trust, its clean runs, and whether each run takes fewer looks and minutes than the last.</p>
+</section>
+
+<section id="routines">
+<span class="num">13</span>
+<h2>Routines</h2>
+<p>A <b>routine</b> is a job you teach it in chat, so it's done the same way every time. Do a task together once, then:</p>
+<code class="say">Save this as a routine called month-end</code>
+<p>Claude writes the steps into the notebook and asks which parts change from run to run. Those are the routine's <b>blanks</b>: a month, a date, a client. Next time:</p>
+<code class="say">Run month-end for December</code>
+<p>It fills the blank from your words ("for December" becomes <i>month = Dec 2026</i>). If your words don't say, it asks; it never guesses. A routine can have up to 8 blanks.</p>
+<table>
+<tr><th>Say</th><th>What happens</th></tr>
+<tr><td><code>Run month-end for December</code> or <code>do the month-end</code></td><td>Runs it, with the blanks filled.</td></tr>
+<tr><td><code>Change month-end: CC Sam in Accounts from now on.</code></td><td>Changes the steps.</td></tr>
+<tr><td><code>What routines do I have?</code></td><td>Lists them, with their blanks and when they last ran.</td></tr>
+<tr><td><code>Forget the month-end routine</code></td><td>Puts it away (moved to <code>jobs/.retired</code>, nothing deleted).</td></tr>
+</table>
+<p>Running a routine never changes its trust. To let a routine run while you're away, hand it over like any job (see <a href="#jobs">Jobs and trust</a>).</p>
+<figure class="fig">
+<div class="win rw" style="max-width:600px" role="img" aria-label="The Routines window">
+<div class="tb"><span>Routines</span><span>✕</span></div>
+<div style="padding:8px 14px;font-size:12.5px;border-bottom:1px solid #e6e6e6">Your routines. To add one, after a task say in Claude Code: "Save this as a routine called …".</div>
+<div class="cols">
+<div class="list"><div class="on"><b>month-end</b><br><span style="color:#666">Last run 30 Nov · Runs 3</span></div><div>weekly-backup<br><span style="color:#666">Last run never · Runs 0</span></div></div>
+<div class="det">
+<p><b>Month-end</b><br>month-end — invoice the month and email Accounts</p>
+<p><b>Ask Claude:</b> Run month-end for &lt;month&gt;</p>
+<p><b>Blanks:</b> month</p>
+<p><b>Trust:</b> handed over: it asks before each step that matters (2 of 3 clean runs in a row)</p>
+<p><b>Runs, newest first:</b> 30 Nov · month = Nov 2026 · done · clean · 6 min · 41 looks</p>
+</div>
+</div>
+<div class="bt" style="justify-content:flex-start"><span class="b">Copy the words for Claude</span><span class="b">Edit the steps</span><span class="b">Open its folder</span></div>
+</div>
+<figcaption>Open it from the light's menu: Routines. It only shows things; changes go through Claude, or Edit the steps.</figcaption>
+</figure>
+</section>
+
+<section id="away">
+<span class="num">14</span>
+<h2>Away mode</h2>
+<p>When jobs are earned, you can leave it in charge:</p>
+<code class="say">I am going out until 16:00</code>
+<p>A card lists what it will do (the earned jobs) and what will wait (everything else), with a limit of 400 looks. Click <b>Yes, go</b>. The light turns purple: <i>Autonomous — …</i>.</p>
+<figure class="fig">
+<div class="qc" role="img" aria-label="The away card"><div class="t">Leave it in charge until 16:00?</div>
+<dl><dt>It will do</dt><dd>month-end</dd><dt>Waiting</dt><dd>inbox triage (not earned yet)</dd><dt>Limit</dt><dd>400 looks</dd></dl>
+<p style="font-size:12.5px;margin:10px 0 0">Paying always waits for you. Esc three times stops it.</p>
+<div class="bt"><span class="y">Yes, go   Ctrl+Alt+Y</span><span class="n">No   Ctrl+Alt+N</span></div></div>
+</figure>
+<p><b>While you're away it</b> runs only earned jobs whose agreement hasn't changed, one at a time, on their schedule, and takes only the kinds of step each agreement allows. <b>It parks for you:</b> any payment, any other kind of step, anything the notebook doesn't cover, a log-in or a human check, a locked or blocked screen, and a call ringing in the way. Every other job waits.</p>
+<p><b>Before you go:</b> leave the PC on, <b>signed in and unlocked</b>, with Claude Code open. It works on your real screen, so locking Windows ends the session. It keeps the PC and screens awake while it works.</p>
+<p><b>The session ends</b> when the time comes, when you're back, at 400 looks, at Esc three times, if Windows locks or signs out, or if Claude Code isn't there to take a job that's due (15 minutes).</p>
+<h3>Coming back</h3>
+<p>Say <code>I'm back</code>, or just touch the mouse or keyboard: an <b>"Are you back?"</b> card appears, with <b>Carry on</b> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Y</kbd>) and <b>I am back</b> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>). If nobody answers for five minutes, it carries on. Afterwards it tells you what it did and what it parked, and saves an away report in the notebook.</p>
+</section>
+
+<section id="notebook">
+<span class="num">15</span>
+<h2>The notebook</h2>
+<p>Claude itself doesn't change or train on you. Everything it learns about you, your PC and your jobs is written into a notebook: plain files at <code>%USERPROFILE%\eyesNhands\notebook</code> (or <b>Open the notebook</b> in the menu). Read anything, correct anything, delete anything. A line you edit counts as something you told it.</p>
+<figure class="fig">
+<pre class="tree"><b>notebook</b>
+├─ <b>INDEX.md</b>          <span>one line per page; Claude reads it first</span>
+├─ questions.md      <span>what it wants to ask you</span>
+├─ words.md          <span>names and words, so the ears spell them right</span>
+├─ <b>owner</b>             <span>you: profile, people, rhythm, ways, decisions, writing, talking</span>
+├─ <b>computer</b>          <span>your apps and screens</span>
+├─ <b>jobs</b>
+│  └─ month-end
+│     ├─ guide.md      <span>the steps, and the blanks of a routine</span>
+│     ├─ agreement.md  <span>what you approved, if handed over</span>
+│     ├─ progress.md   <span>every run: clean or not, looks, minutes</span>
+│     └─ tools         <span>small helpers it wrote for the job</span>
+├─ <b>reports</b>           <span>the reports on your week, and away reports</span>
+└─ <b>journal</b>           <span>one entry per task: what it did and found</span></pre>
+</figure>
+<p>Each fact is a small file that says where it came from (<i>seen</i>, <i>heard</i>, <i>told</i>, <i>corrected</i> or <i>tried</i>) and how sure it is. Old facts are retired, never silently deleted. With Git for Windows installed, every change keeps its history. Removing eyesNhands leaves the notebook where it is.</p>
+</section>
+
+<section id="say">
+<span class="num">16</span>
+<h2>Everything you can say</h2>
+<p>Say these in Claude Code. Your own words work too; these are the clearest.</p>
+<table class="cheat">
+<tr><th>Say</th><th>For</th></tr>
+<tr><td><code>You have control of my PC: …</code></td><td>Any task, now.</td></tr>
+<tr><td><code>You have control of my PC: tell me what is on my screens.</code></td><td>A first look.</td></tr>
+<tr><td><code>…, and check with me</code></td><td>Asks before every step that matters.</td></tr>
+<tr><td><code>start learning</code> / <code>stop learning</code></td><td>Learn mode on or off.</td></tr>
+<tr><td><code>What did you see me do?</code></td><td>What Learn saw, told back.</td></tr>
+<tr><td><code>don't record WhatsApp</code></td><td>Never record an app or a website.</td></tr>
+<tr><td><code>don't listen to Spotify</code></td><td>Never hear an app.</td></tr>
+<tr><td><code>Forget the last hour</code></td><td>Delete a stretch of recording for good.</td></tr>
+<tr><td><code>study today</code> / <code>study this week</code></td><td>Study what it saw and heard.</td></tr>
+<tr><td><code>show me what you have learned about how I use my PC</code></td><td>The report on your week, with jobs it could take over.</td></tr>
+<tr><td><code>take the second</code></td><td>Hand over job 2 from the report.</td></tr>
+<tr><td><code>do the inbox triage</code></td><td>Run a handed-over job.</td></tr>
+<tr><td><code>Drop the inbox triage</code></td><td>Take a job back.</td></tr>
+<tr><td><code>How are you getting on?</code></td><td>Trust and progress for every job.</td></tr>
+<tr><td><code>Save this as a routine called month-end</code></td><td>Keep the task you just did as a routine.</td></tr>
+<tr><td><code>Run month-end for December</code></td><td>Run a routine, blanks filled.</td></tr>
+<tr><td><code>Change month-end: …</code></td><td>Change a routine's steps.</td></tr>
+<tr><td><code>What routines do I have?</code></td><td>List routines.</td></tr>
+<tr><td><code>Forget the month-end routine</code></td><td>Put a routine away.</td></tr>
+<tr><td><code>I am going out until 16:00</code></td><td>Away mode.</td></tr>
+<tr><td><code>I'm back</code></td><td>End away mode.</td></tr>
+</table>
+</section>
+
+<section id="settings">
+<span class="num">17</span>
+<h2>Settings</h2>
+<p><b>Settings</b> in the light's menu opens the settings file in Notepad. Change a value, save, and it applies at once. Only you can open it from the menu; Claude can't raise its own limits.</p>
+<table>
+<tr><th>Setting</th><th>Default</th><th>What it is</th></tr>
+<tr><td><code>speed</code></td><td>normal</td><td>How fast the hands move: <i>watch</i>, <i>normal</i> or <i>fast</i>.</td></tr>
+<tr><td><code>looksPerRun</code></td><td>80</td><td>Looks allowed in one task.</td></tr>
+<tr><td><code>looksPerAway</code></td><td>400</td><td>Looks allowed in one away session.</td></tr>
+<tr><td><code>picturesPerStudy</code></td><td>40</td><td>Pictures Claude may look at in one study.</td></tr>
+<tr><td><code>wordsPerStudy</code></td><td>40000</td><td>Words heard Claude may read in one study.</td></tr>
+<tr><td><code>keepRecordingsDays</code></td><td>14</td><td>Days to keep pictures and the activity log.</td></tr>
+<tr><td><code>keepTranscriptsDays</code></td><td>90</td><td>Days to keep the words heard.</td></tr>
+<tr><td><code>recordingsDiskLimitGb</code></td><td>5</td><td>Above this, the oldest pictures go first.</td></tr>
+<tr><td><code>ears</code></td><td>on</td><td>Ears on or off.</td></tr>
+<tr><td><code>earsMic</code></td><td>calls</td><td>The microphone: only while an app uses it (<i>calls</i>), or <i>always</i> while Learn is on.</td></tr>
+<tr><td><code>earsLanguage</code></td><td>auto</td><td>The language the ears expect.</td></tr>
+<tr><td><code>confirmWaitSeconds</code></td><td>240</td><td>How long the hand-over, away and list cards wait for you.</td></tr>
+<tr><td><code>giveWayPixels</code></td><td>30</td><td>How far you move the mouse before it lets go.</td></tr>
+<tr><td><code>keys</code></td><td>Ctrl+Alt+Y / N / P / R</td><td>The yes, no, pause and re-arm keys.</td></tr>
+<tr><td><code>neverRecord</code>, <code>neverHear</code></td><td>see <a href="#private">above</a></td><td>The never-record and never-hear lists.</td></tr>
+</table>
+</section>
+
+<section id="trouble">
+<span class="num">18</span>
+<h2>If something's wrong</h2>
+<table>
+<tr><th>You see</th><th>Do this</th></tr>
+<tr><td>Claude says the <code>body</code> command isn't found</td><td>Open a new Claude Code window, or restart VS Code. (Claude can also call it by its full path.)</td></tr>
+<tr><td>No light on the screen</td><td>It hides after 10 seconds when it's just Ready. Look for its dot by the clock (maybe under the ^ hidden icons).</td></tr>
+<tr><td>Claude says the body host isn't running</td><td>It starts it by itself. If it still won't, sign out and back in, or run the installer again.</td></tr>
+<tr><td>Claude says it's busy</td><td>Another Claude Code window has a task open. Finish it there first.</td></tr>
+<tr><td>Everything answers "stopped"</td><td>Someone pressed Esc three times. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd> re-arms it.</td></tr>
+<tr><td>Claude says it's blocked</td><td>The lock screen or a Windows admin prompt is showing. Deal with it yourself; it can't touch those.</td></tr>
+<tr><td><i>Ears off: the speech model is missing</i></td><td>Run the installer again to fetch it.</td></tr>
+<tr><td><i>Ears off after three failures</i></td><td>Ears on, from the light's menu.</td></tr>
+<tr><td><i>No microphone: only the PC's sound is heard</i></td><td>Plug in or allow a microphone if you want your side heard.</td></tr>
+<tr><td>It can't find words on the screen</td><td>Add a Windows language that includes text recognition (Settings › Time &amp; language › Language &amp; region).</td></tr>
+<tr><td><i>Look limit reached</i></td><td>Ask it to carry on in a new task, or raise <code>looksPerRun</code> in Settings.</td></tr>
+<tr><td><i>Watching is off: disk full</i></td><td>Free some disk space.</td></tr>
+</table>
+<p>Something else? <a href="https://github.com/eyesnhands/eyesnhands/issues">Open an issue on GitHub</a>.</p>
+</section>
+
+<section id="remove">
+<span class="num">19</span>
+<h2>Updating and removing</h2>
+<p><b>To update,</b> run a newer installer from <a href="https://github.com/eyesnhands/eyesnhands/releases/latest">Releases</a>. Your trust record, recordings and notebook are kept.</p>
+<p><b>To remove,</b> go to Settings › Apps › eyesNhands › Uninstall. It asks first whether to delete the recordings too (the activity log, the pictures and the words heard); the answer is No unless you choose Yes. Then one admin prompt. It removes the program, the speech model, the sign-in task, the PATH entry, and the skill and its rules from Claude Code. It also removes the trust record, the run history and the settings. The notebook stays where it is.</p>
+</section>
+
+</main>
+</div>
+
+<footer>
+<div class="in">
+<p><b>eyesNhands</b> for Windows. Free and open source under the <a href="https://github.com/eyesnhands/eyesnhands/blob/main/LICENSE">MIT licence</a>. <a href="./">Home</a> · <a href="https://github.com/eyesnhands/eyesnhands">GitHub</a></p>
+<p>eyesNhands is an independent project. It is not made by, affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.</p>
+</div>
+</footer>
+</body>
+</html>
